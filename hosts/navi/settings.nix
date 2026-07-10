@@ -7,7 +7,7 @@
   version = "24.11";
   fileSystemCreationDate = "24 March 18:17:35 2025";
   compositor = "hyprland";
-  gpgkey = "77EC7100CA8F93A1";
+  gpgkey = "037751D673C1EFF5";
   cudaSupport = false;
   cpuVendor = "amd";
 

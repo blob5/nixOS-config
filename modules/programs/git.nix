@@ -6,7 +6,7 @@
     enable = true;
     settings = {
       user = {
-        email = "101657201+blob5@users.noreply.github.com";
+        email = "blob5@noreply.codeberg.org";
         name = "blob5";
       };
     };
