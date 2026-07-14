@@ -29,6 +29,7 @@
       glib
       gh
       nixpkgs-track
+      lavat
     ];
   };
   # Nix search for CLI
