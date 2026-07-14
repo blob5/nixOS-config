@@ -41,6 +41,8 @@ in
   services.hardware.openrgb.startupProfile = "/home/blob/.config/OpenRGB/gaming.orp";
   hardware.i2c.enable = true;
 
+  services.flatpak.enable = true;
+
   networking = {
     interfaces = {
       enp42s0 = {
