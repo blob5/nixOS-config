@@ -28,6 +28,7 @@
       bat-extras.core
       glib
       gh
+      nixpkgs-track
     ];
   };
   # Nix search for CLI

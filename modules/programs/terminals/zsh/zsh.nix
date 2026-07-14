@@ -81,7 +81,7 @@
 
       # Pull request tracker for nixpkgs
       nixpr() {
-        curl -s "https://blog.nyaw.xyz/api/pr-stat?pr=$1" | jq
+		nixpkgs-track $1
       }
 
       # Allow bang (!) history
