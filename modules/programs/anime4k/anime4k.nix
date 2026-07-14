@@ -19,14 +19,4 @@
     AutoloadSystemPluginDir=true
     SystemPluginDir=${pkgs.vapoursynth-mvtools}/lib/vapoursynth:${pkgs.vapoursynth-bestsource}/lib/vapoursynth
   '';
-
-  # ----- NEW: duplicate the same files for jellyfin-mpv-shim -----
-  home.file.".config/jellyfin-mpv-shim/mpv.conf".source = ./mpv.conf;
-  home.file.".config/jellyfin-mpv-shim/input.conf".source = ./input.conf;
-  home.file.".config/jellyfin-mpv-shim/interpolation.vpy".source = ./interpolation.vpy;
-
-  xdg.configFile."jellyfin-mpv-shim/shaders" = {
-    source = ./shaders;
-    recursive = true;
-  };
 }

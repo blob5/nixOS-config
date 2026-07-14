@@ -33,7 +33,7 @@ let
   };
 in
 {
-  # 1. EXPORT THE CUSTOM MPV TO OTHER MODULES
+  # EXPORT THE CUSTOM MPV TO OTHER MODULES
   _module.args.customMpv = mpv-with-vapoursynth;
 
   home.packages = with pkgs; [
@@ -47,26 +47,4 @@ in
     ani-skip
     ani-cli
   ];
-
-  # The nixpkgs.overlays block has been removed for better performance 
-  # and isolation, since we now explicitly pass the package.
-
-  services.jellyfin-mpv-shim = {
-    enable  = true;
-    package = pkgs.jellyfin-mpv-shim;
-    settings = {
-      always_transcode    = false;
-      direct_paths        = true;
-      remote_direct_paths = true;
-      local_kbps          = 2147483;
-      remote_kbps         = 1000000;
-
-      mpv_ext         = true;
-      mpv_ext_start   = true;
-      mpv_ext_ipc     = "/tmp/jellyfin-mpv-shim.sock";
-      mpv_ext_path    = "${mpv-with-vapoursynth}/bin/mpv";
-      
-      thumbnail_osc_builtin = false;
-    };
-  };
 }
