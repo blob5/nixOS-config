@@ -6,7 +6,9 @@
 
       # Development
       git
-      nixfmt
+      nixfmt # nix formatter
+      nixd
+      
       python312
     ];
   };

@@ -7,7 +7,6 @@
     # LSP servers (now at top-level; nodePackages removed)
     typescript-language-server
     vscode-langservers-extracted  # provides HTML, CSS, JSON, ESLint, etc.
-    nixd
   ];
 
   xdg.configFile."opencode/config.json".text = builtins.toJSON {

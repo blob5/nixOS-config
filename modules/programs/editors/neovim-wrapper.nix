@@ -51,10 +51,6 @@ let
           lsof
           procps
           ripgrep
-
-          # nix
-          nixd
-          nixfmt
         ];
       }
     )
@@ -63,7 +59,6 @@ in
 {
   home.packages = [
     wrappedNvim
-    pkgs.nixd
     pkgs.nixfmt
   ];
 }

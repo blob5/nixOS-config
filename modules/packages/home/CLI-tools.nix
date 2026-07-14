@@ -29,7 +29,6 @@
       nixpkgs-track
       lavat
       fresh-editor
-      nil
     ];
   };
   # Nix search for CLI
@@ -41,6 +40,19 @@
   programs.fresh-editor = {
       enable = true;
       defaultEditor = true;
+      settings = {
+          theme = "dracula";
+          editor = {
+              line_wrap = false;
+              mouse_support = true;
+          };
+          lsp = {
+              nix = {
+                  command = "nixd";
+                  auto_start = true;
+              };
+          };
+      };
   };
   
     programs.lazygit = {
