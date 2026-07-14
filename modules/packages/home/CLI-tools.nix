@@ -22,8 +22,6 @@
       lazydocker
       ripgrep # better grep
       fd # better find
-      zellij
-      lazygit
       bat
       bat-extras.core
       glib
@@ -31,6 +29,7 @@
       nixpkgs-track
       lavat
       fresh-editor
+      nil
     ];
   };
   # Nix search for CLI
@@ -38,6 +37,25 @@
     enable = true;
     flake = "${hostSettings.flakeRoot}";
   };
+  
+  programs.fresh-editor = {
+      enable = true;
+      defaultEditor = true;
+  };
+  
+    programs.lazygit = {
+      enable = true;
+    
+      settings = {
+        os = {
+          edit = "fresh {{filename}}";
+          editAtLine = "fresh {{filename}}:{{line}}";
+          editAtLineAndWait = "fresh --cmd daemon open-file . {{filename}}:{{line}} --wait";
+          editInTerminal = true;
+          openDirInEditor = "fresh {{dir}}";
+        };
+      };
+    };
 
   programs.micro = {
     enable = true;

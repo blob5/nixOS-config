@@ -66,9 +66,4 @@ in
     pkgs.nixd
     pkgs.nixfmt
   ];
-
-  home.sessionVariables = {
-    EDITOR = lib.getExe wrappedNvim;
-    VISUAL = lib.getExe wrappedNvim;
-  };
 }
