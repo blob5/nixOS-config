@@ -40,7 +40,7 @@
         src = pkgs.fetchFromGitHub {
           owner = "NMWplays";
           repo = "Liquify";
-          rev = "9c7aad2e3c411205520f6e7efe2bb718a718d5a0";
+          rev = "77a49fe4c4878a43dc2f5d58150c3055711dba9d";
           hash = "sha256-aUB7DmJNWWGCA/Gu2u5z45aF52q2QK9mVkTCVLxngcc=";
         };
       };
