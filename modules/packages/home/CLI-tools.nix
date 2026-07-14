@@ -30,6 +30,7 @@
       gh
       nixpkgs-track
       lavat
+      fresh-editor
     ];
   };
   # Nix search for CLI
