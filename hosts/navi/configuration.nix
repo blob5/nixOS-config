@@ -1,5 +1,20 @@
 { pkgs, ... }:
 
+let
+  blender = pkgs.symlinkJoin {
+    name = "blender-wrapped";
+    paths = [
+      (pkgs.blender.override {
+        waylandSupport = true;
+      })
+    ];
+    buildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/blender \
+        --set LD_PRELOAD "${pkgs.rocmPackages.rocm-comgr}/lib/libamd_comgr.so.3"
+    '';
+  };
+in
 {
 
   imports = [
