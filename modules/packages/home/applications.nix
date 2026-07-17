@@ -31,6 +31,7 @@
       signal-desktop # Encrypted messaging app
       solaar # Logitech device manager
       proton-vpn-cli
+      spotatui
     ];
   };
 }
