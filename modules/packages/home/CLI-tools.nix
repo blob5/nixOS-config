@@ -41,7 +41,8 @@
       enable = true;
       defaultEditor = true;
       settings = {
-          theme = "dracula";
+          theme = "terminal";
+          screensaver = true;
           editor = {
               line_wrap = false;
               mouse_support = true;
