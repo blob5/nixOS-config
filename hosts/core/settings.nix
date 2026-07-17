@@ -7,7 +7,7 @@
   version = "25.11";
   fileSystemCreationDate = "25 August 18:10:04 2025";
   compositor = "";
-  gpgkey = "F1C140E19A2300F1";
+  gpgkey = "D0B3D754796436E2";
   cudaSupport = false;
   cpuVendor = "amd";
 
