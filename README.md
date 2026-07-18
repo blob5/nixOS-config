@@ -112,15 +112,14 @@ sudo nixos-install --flake .#<name> \
 │   ├── core/             # Server
 │   ├── cache/            # Old Laptop
 │   └── template/         # Base template for new hosts
-├── modules/              # Modular configuration components
-│   ├── core/             # Core system configurations
-│   ├── desktop/          # Desktop environment configurations
-│   ├── drivers/          # Hardware drivers (AMD, NVIDIA)
-│   ├── packages/         # Packages and configurations
-│   ├── programs/         # Application configurations
-│   ├── services/         # System services
-│   └── virtualization/   # VM and container support
-└── wallpapers/           # Collection of system wallpapers
+└── modules/              # Modular configuration components
+    ├── core/             # Core system configurations
+    ├── desktop/          # Desktop environment configurations
+    ├── drivers/          # Hardware drivers (AMD, NVIDIA)
+    ├── packages/         # Packages and configurations
+    ├── programs/         # Application configurations
+    ├── services/         # System services
+    └── virtualization/   # VM and container support
 ```
 
 ## 🙏 Credits
