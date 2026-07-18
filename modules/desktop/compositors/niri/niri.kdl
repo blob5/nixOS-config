@@ -15,6 +15,10 @@ environment {
 // this is to ask the clients to omit their client-side decorations if possible.
 prefer-no-csd
 
+// startup applications
+spawn-at-startup "noctalia"
+
+
 // Layout configuration
 layout {
     gaps 6
