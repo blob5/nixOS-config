@@ -29,6 +29,7 @@
       nixpkgs-track
       lavat
       fresh-editor
+      rainfrog # TUI database tool
     ];
   };
   # Nix search for CLI
