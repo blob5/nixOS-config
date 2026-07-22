@@ -9,11 +9,8 @@
     ../common/home/base.nix
 
     # system
-    ../../modules/desktop/fonts.nix
-
-    # Services
-    ../../modules/services/home/protonvpn.nix
-
+    ../../modules/desktop/fonts.
+    
     # Packages
     ../../modules/packages/home/development.nix
 
