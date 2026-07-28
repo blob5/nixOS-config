@@ -28,7 +28,6 @@
       gh
       nixpkgs-track
       lavat
-      fresh-editor
       rainfrog # TUI database tool
     ];
   };
@@ -42,7 +41,7 @@
       enable = true;
       defaultEditor = true;
       settings = {
-          theme = "terminal";
+          theme = "nord";
           screensaver = true;
           editor = {
               line_wrap = false;
