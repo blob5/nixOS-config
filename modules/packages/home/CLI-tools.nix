@@ -27,8 +27,9 @@
       glib
       gh
       nixpkgs-track
-      lavat
+      lavat # lavalamp ascii
       rainfrog # TUI database tool
+      yazi # file manager
     ];
   };
   # Nix search for CLI
