@@ -28,8 +28,7 @@
       "https://cache.flox.dev"
       "https://nix-community.cachix.org"
       "https://hyprland.cachix.org"
-      "https://attic.xuyh0120.win/lantian" # nix-cachyos-kernel
-      "https://cache.garnix.io"
+      "https://attic.xuyh0120.win/lantian" # nix-cachyos-
       "https://noctalia.cachix.org" # noctalia shell
     ];
     trusted-public-keys = [
@@ -37,7 +36,6 @@
       "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-      "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
