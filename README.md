@@ -32,21 +32,19 @@ This setup is modular but still tailored to my personal environment. While I don
 
 ## ⚙️ Installation
 
-Prefer to do things yourself? Follow these steps:
-
-**1. Generate SSH key** *(optional, for GitHub access)*
+**1. Generate SSH key** *(optional)*
 ```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
+ssh-keygen
 eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+ssh-add ~/.ssh/<filename>
 ```
 
 **2. Clone the repo**
 ```bash
 # HTTPS
-git clone https://github.com/blob5/nixos-config.git --depth 1
+git clone https://codeberg.org/blob5/nixos-config.git --depth 1
 # or SSH
-git clone git@github.com:blob5/nixos-config.git --depth 1
+git clone git@codeberg.org:blob5/nixos-config.git --depth 1
 cd nixos-config
 ```
 
@@ -78,7 +76,7 @@ update
 rebuild 
 ```
 
-*First install* — pass substituters explicitly since `nix.conf` from this flake hasn't been applied yet:
+*First install*, pass substituters explicitly since `nix.conf` from this flake hasn't been applied yet:
 ```bash
 SUBS="https://cache.nixos.org https://cache.flox.dev https://nix-community.cachix.org https://hyprland.cachix.org https://attic.xuyh0120.win/lantian"
 KEYS="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
