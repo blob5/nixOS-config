@@ -32,6 +32,7 @@
       spf = "superfile";
       lg = "lazygit";
       ld = "lazydocker";
+      ff = "fastfetch";
 
       # Replace common commands with better alternatives
       cd = "z"; # zoxide for smarter directory navigation
