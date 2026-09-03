@@ -52,6 +52,11 @@
       url = "github:xddxdd/nix-cachyos-kernel/release";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    pyroclear = {
+        url = "github:shreyanth-sureshkrishnaa/pyroclear";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 

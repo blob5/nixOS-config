@@ -26,13 +26,14 @@
       # Shortcuts
       n = "nvim";
       q = "exit";
-      c = "clear"; # or Ctrl+L
+      c = "pyroclear"; # or Ctrl+L
       r = "code ~/.config/nixos 2>/dev/null";
       m = "micro";
       spf = "superfile";
       lg = "lazygit";
       ld = "lazydocker";
       ff = "fastfetch";
+      
 
       # Replace common commands with better alternatives
       cd = "z"; # zoxide for smarter directory navigation

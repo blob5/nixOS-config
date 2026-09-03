@@ -1,8 +1,10 @@
-{ pkgs, hostSettings, ... }:
+{ inputs, pkgs, hostSettings, ... }:
 {
 
   home = {
     packages = with pkgs; [
+        
+      inputs.pyroclear.packages.${pkgs.system}.default
 
       # CLI tools
       btop
