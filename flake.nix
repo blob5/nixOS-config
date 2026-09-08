@@ -9,11 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lobster = {
-      url = "github:justchokingaround/lobster";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,11 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    wrappers = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell/cachix";
     };
@@ -57,7 +47,6 @@
         url = "github:shreyanth-sureshkrishnaa/pyroclear";
         inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
