@@ -24,7 +24,7 @@
       online = "ping 1.1.1.1";
 
       # Shortcuts
-      n = "nvim";
+      f = "fresh";
       q = "exit";
       c = "pyroclear"; # or Ctrl+L
       r = "code ~/.config/nixos 2>/dev/null";
@@ -175,7 +175,7 @@
       export LSCOLORS=GxFxCxDxBxegedabagaced
 
       # Set default editor
-      export EDITOR=nvim
+      export EDITOR=fresh
 
       # Add custom functions
       function mkcd() {
