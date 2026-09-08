@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ../../../modules/programs/editors/neovim-wrapper.nix
     ../../../modules/programs/opencode.nix
     ../../../modules/programs/terminals/zsh/zsh.nix
     ../../../modules/programs/terminals/tmux.nix
