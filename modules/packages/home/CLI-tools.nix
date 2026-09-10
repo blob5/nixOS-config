@@ -32,6 +32,7 @@
       lavat # lavalamp ascii
       rainfrog # TUI database tool
       yazi # file manager
+      yt-dlp # youtube downloader
     ];
   };
   # Nix search for CLI
