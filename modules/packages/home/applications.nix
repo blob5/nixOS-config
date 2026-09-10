@@ -10,7 +10,13 @@
     packages = with pkgs; [
       # Quickshell Noctalia configuration
       inputs.noctalia.packages.${pkgs.system}.default
-
+    
+      
+      (pkgs.callPackage ./skwd-wall.nix {
+          inherit inputs;
+      })
+      
+      
       # Media & Applications
       nautilus # File manager
       kdePackages.ark # Archive manager

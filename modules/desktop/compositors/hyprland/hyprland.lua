@@ -8,6 +8,7 @@ local fileManager = "nautilus"
 local menu = "rofi -show drun -show-icons"
 local calc = "rofi -show calc -modi calc -no-show-match -no-sort -reuse-result -automatic-save-to-history"
 local lock = "waylock"
+local wallpaper = "skwd-wall"
 
 -- --- Monitors ---
 hl.monitor({
@@ -133,6 +134,7 @@ hl.bind("SUPER + G", hl.dsp.exec_cmd(calc))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd(lock))
 hl.bind("SUPER + backspace", hl.dsp.exec_cmd(terminal))
+hl.bind("SUPER + W", hl.dsp.exec_cmd(wallpaper))
 
 -- Window Group Management
 hl.bind("SUPER + T", hl.dsp.group.toggle())
