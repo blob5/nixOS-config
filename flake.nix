@@ -48,21 +48,9 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
     
-    skwd-wall-src = {
-      url = "github:liixini/skwd-wall/v2";
-      flake = false;
-    };
-    skwd-deck-src = {
-      url = "github:liixini/skwd-deck";
-      flake = false;
-    };
-    skwd-lens-src = {
-      url = "github:liixini/skwd-lens";
-      flake = false;
-    };
-    skwd-paper-src = {
-      url = "github:liixini/skwd-paper";
-      flake = false;
+    skwd-wall = {
+      url = "github:liixini/skwd-wall/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

@@ -11,10 +11,8 @@
       # Quickshell Noctalia configuration
       inputs.noctalia.packages.${pkgs.system}.default
     
-      
-      (pkgs.callPackage ./skwd-wall.nix {
-          inherit inputs;
-      })
+      # skwd-wall wallpaper application
+      inputs.skwd-wall.packages.${pkgs.system}.default
       
       
       # Media & Applications
@@ -38,6 +36,7 @@
       solaar # Logitech device manager
       proton-vpn-cli
       spotatui
+      feishin # music player
     ];
   };
 }

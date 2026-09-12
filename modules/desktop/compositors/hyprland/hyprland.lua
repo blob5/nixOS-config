@@ -8,7 +8,7 @@ local fileManager = "nautilus"
 local menu = "rofi -show drun -show-icons"
 local calc = "rofi -show calc -modi calc -no-show-match -no-sort -reuse-result -automatic-save-to-history"
 local lock = "waylock"
-local wallpaper = "skwd-wall"
+local wallpaper = "skwd-wall-v2"
 
 -- --- Monitors ---
 hl.monitor({
