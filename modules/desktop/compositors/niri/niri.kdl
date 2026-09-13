@@ -14,9 +14,6 @@ environment {
 // this is to ask the clients to omit their client-side decorations if possible.
 prefer-no-csd
 
-// startup applications
-spawn-at-startup "noctalia"
-
 
 // Layout configuration
 layout {
@@ -277,16 +274,16 @@ switch-events {
 }
 
 layer-rule {
-    match namespace="^swww-daemon$"
-    place-within-backdrop true
-}
-
-layer-rule {
     match namespace="^quickshell-wallpaper$"
 }
 
 layer-rule {
     match namespace="^quickshell-overview$"
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^skwd-wall-vk$"
     place-within-backdrop true
 }
 
@@ -296,11 +293,11 @@ hotkey-overlay {
 }
 
 // Spawn at startup
-spawn-at-startup "swww-daemon"
-spawn-at-startup "noctalia-shell"
 spawn-at-startup "wl-paste" "--type" "text"
 spawn-at-startup "wl-paste" "--type" "image"
 spawn-at-startup "xwayland-satellite"
+spawn-at-startup "noctalia"
+spawn-at-startup "skwd-walld"
 
 // Key bindings
 binds {
@@ -361,6 +358,7 @@ binds {
     "Mod+G" { spawn "rofi -show calc -modi calc -no-show-match -no-sort -reuse-result -automatic-save-to-history"; }
     "Mod+E" { spawn "nautilus"; }
     "Mod+B" { spawn "zen"; }
+    "Mod+W" { spawn "skwd-wall-v2"; }
     
     // System
     "Mod+Shift+S" { screenshot show-pointer=false;}
