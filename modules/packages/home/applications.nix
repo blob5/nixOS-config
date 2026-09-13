@@ -37,6 +37,7 @@
       proton-vpn-cli
       spotatui
       feishin # music player
+      steamcmd
     ];
   };
 }
