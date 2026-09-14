@@ -269,7 +269,7 @@ window-rule {
 
 switch-events {
     lid-close {
-        spawn "noctalia-shell" "ipc" "call" "lockScreen" "lock"
+        spawn "noctalia" "msg" "session" "lock"
     }
 }
 
@@ -359,6 +359,7 @@ binds {
     "Mod+E" { spawn "nautilus"; }
     "Mod+B" { spawn "zen"; }
     "Mod+W" { spawn "skwd-wall-v2"; }
+    "Mod+Shift+Ctrl+L" { spawn "noctalia" "msg" "session" "lock"; }
     
     // System
     "Mod+Shift+S" { screenshot show-pointer=false;}
