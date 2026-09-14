@@ -13,7 +13,9 @@
     
       # skwd-wall wallpaper application
       inputs.skwd-wall.packages.${pkgs.system}.default
-      
+        
+      # music player for subsonic      
+      inputs.psysonic.packages.${system}.psysonic
       
       # Media & Applications
       nautilus # File manager

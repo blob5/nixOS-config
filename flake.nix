@@ -52,6 +52,11 @@
       url = "github:liixini/skwd-wall/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    psysonic = {
+        url = "github:psysonic/psysonic/release";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
