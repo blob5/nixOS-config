@@ -430,6 +430,27 @@
         "type": "github"
       }
     },
+    "psysonic": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1789336497,
+        "narHash": "sha256-WQ8vWkPOOLgb9Iiftjry3s9Gc2oIasmT17zt/emmAuo=",
+        "owner": "psysonic",
+        "repo": "psysonic",
+        "rev": "d42c426e69b669bd597f953b36869c41be93ba08",
+        "type": "github"
+      },
+      "original": {
+        "owner": "psysonic",
+        "ref": "release",
+        "repo": "psysonic",
+        "type": "github"
+      }
+    },
     "pyroclear": {
       "inputs": {
         "nixpkgs": [
@@ -458,6 +479,7 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
+        "psysonic": "psysonic",
         "pyroclear": "pyroclear",
         "skwd-wall": "skwd-wall",
         "spicetify-nix": "spicetify-nix",
