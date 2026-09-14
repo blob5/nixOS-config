@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
 
     # Desktop
-    waylock
     playerctl
     libnotify
     slurp # Screenshot selection tool
