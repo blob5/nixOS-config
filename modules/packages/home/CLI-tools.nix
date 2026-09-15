@@ -45,7 +45,7 @@
       enable = true;
       defaultEditor = true;
       settings = {
-          theme = "nord";
+          theme = "dracula";
           screensaver = true;
           editor = {
               line_wrap = false;
