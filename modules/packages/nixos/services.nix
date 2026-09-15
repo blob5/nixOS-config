@@ -24,6 +24,7 @@ in
   services.fwupd.enable = true;
   programs.nix-ld.enable = true;
   programs.gpu-screen-recorder.enable = isGraphical;
+  programs.zsh.enable = true;
 
   programs.gnupg.agent = {
     enable = true;
