@@ -14,6 +14,9 @@
   # Ensure legacy tools like nix-env/nix-shell use the flake input
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
   nix.nixPath = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
+  
+  # allow editing hosts file
+  environment.etc.hosts.mode = "0600";
 
   nix.settings = {
     experimental-features = [
