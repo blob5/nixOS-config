@@ -298,6 +298,7 @@ spawn-at-startup "wl-paste" "--type" "image"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "noctalia"
 spawn-at-startup "skwd-walld"
+spawn-at-startup "hyprpolkitagent"
 
 // Key bindings
 binds {

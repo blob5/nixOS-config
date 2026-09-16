@@ -24,8 +24,10 @@ in
   services.fwupd.enable = true;
   programs.nix-ld.enable = true;
   programs.gpu-screen-recorder.enable = isGraphical;
+  services.input-remapper.enable = isGraphical;
   programs.zsh.enable = true;
-
+  security.polkit.enable = true;
+  
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;

@@ -15,7 +15,7 @@
   programs.wireshark = {
     dumpcap.enable = true;
     enable = true;
-  };
+  };    
 
   programs.kdeconnect.enable = true;
 

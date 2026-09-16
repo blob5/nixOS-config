@@ -40,6 +40,7 @@
       spotatui
       feishin # music player
       steamcmd
+      hyprpolkitagent # authentication agent
     ];
   };
 }

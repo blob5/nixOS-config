@@ -28,6 +28,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("kdeconnectd")
     hl.exec_cmd("zen-twilight", { workspace = "1"})
     hl.exec_cmd("skwd-walld")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
 end)
 
 
