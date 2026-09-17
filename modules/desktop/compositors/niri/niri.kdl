@@ -283,7 +283,7 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="^skwd-wall-vk$"
+    match namespace="^skwd-paper-backdrop$"
     place-within-backdrop true
 }
 
