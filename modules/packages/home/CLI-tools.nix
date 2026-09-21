@@ -33,6 +33,7 @@
       rainfrog # TUI database tool
       yazi # file manager
       yt-dlp # youtube downloader
+      dig # domain name server
     ];
   };
   # Nix search for CLI
