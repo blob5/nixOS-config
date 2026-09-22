@@ -41,7 +41,6 @@
       feishin # music player
       steamcmd
       hyprpolkitagent # authentication agent
-      gns3-gui
     ];
   };
 }
