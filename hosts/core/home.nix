@@ -21,6 +21,8 @@
       hyperion-ng
     ];
   };
+  
+  services.gns3-server.enable = true;
 
   # Host-specific home-manager settings
   home.username = userSettings.username;
