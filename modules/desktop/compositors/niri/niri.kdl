@@ -349,8 +349,8 @@ binds {
     "Mod+Shift+9" { move-column-to-workspace 9; }
 
     Mod+C { close-window; }
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+F { maximize-column; }
     Mod+M { quit; }
     
     // Applications  
