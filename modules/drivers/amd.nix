@@ -20,6 +20,4 @@
   hardware.amdgpu.opencl.enable = true;
 
   environment.variables.AMD_VULKAN_ICD = "RADV";
-
-  nixpkgs.config.rocmSupport = true;
 }
