@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  programs.niri.enable = true;
-
   programs.uwsm = {
     enable = true;
     waylandCompositors.niri = {
@@ -21,6 +19,8 @@
     ## Drivers
     ../../modules/drivers/amd.nix
 
+    ../../modules/desktop/compositors/system.nix
+
   ];
 
   environment.systemPackages = with pkgs; [
@@ -31,9 +31,8 @@
 
   programs.virt-manager.enable = true;
 
-  # Original install version,
-  # This is only used by some packages for backwards compatibility.
-  # use channels if you want to update package versions.
-  # DO NOT UPDATE THIS UNLESS YOU KNOW WHAT YOU ARE DOING
-  system.stateVersion = "24.05";
+  # The NixOS release this host was installed with. Controls a handful of
+  # backwards-compatibility defaults; only change it when deliberately
+  # migrating defaults between releases.
+  system.stateVersion = "26.05";
 }

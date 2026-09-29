@@ -12,7 +12,7 @@
     ../../modules/services/home/udiskie.nix
 
     # Desktop
-    ../../modules/desktop/compositors/niri/niri.nix
+    ../../modules/desktop/compositors/default.nix
 
   ];
 
@@ -25,6 +25,8 @@
   # Host-specific home-manager settings
   home.username = userSettings.username;
   home.homeDirectory = userSettings.homeDirectory;
-  home.stateVersion = "26.05"; # Match your NixOS version
+  # Home Manager release defaults for backwards compatibility; only bump when
+  # deliberately migrating to a new release's defaults.
+  home.stateVersion = "26.05";
 
 }

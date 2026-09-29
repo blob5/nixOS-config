@@ -30,12 +30,8 @@ in
     ../../modules/services/nixos/sunshine.nix
     ../../modules/services/nixos/openrgb.nix
     ../../modules/drivers/amd.nix
+    ../../modules/desktop/compositors/system.nix
   ];
-
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-  };
 
   services.hardware.openrgb.motherboard = "amd";
   services.hardware.openrgb.startupProfile = "/home/blob/.config/OpenRGB/gaming.orp";
@@ -61,8 +57,6 @@ in
   boot.kernelPackages = pkgs.linuxPackages_latest;
   hardware.firmware = [ pkgs.linux-firmware ];
 
-  nixpkgs.config.rocmSupport = true;
-
   # Host-specific system packages
   environment.systemPackages = with pkgs; [
     # Drawing
@@ -80,9 +74,8 @@ in
     ollama
   ];
 
-  # Original install version,
-  # This is only used by some packages for backwards compatibility.
-  # use channels if you want to update package versions.
-  # DO NOT UPDATE THIS UNLESS YOU KNOW WHAT YOU ARE DOING
-  system.stateVersion = "24.11";
+  # The NixOS release this host was installed with. Controls a handful of
+  # backwards-compatibility defaults; only change it when deliberately
+  # migrating defaults between releases.
+  system.stateVersion = "26.05";
 }

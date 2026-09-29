@@ -1,13 +1,13 @@
 { config, pkgs, ... }:
 
 {
-  programs.niri.enable = true;
-
   imports = [
     ## Hardware configuration
     ./hardware-configuration.nix
 
     ../common/system/graphical.nix
+
+    ../../modules/desktop/compositors/system.nix
 
   ];
 
@@ -32,9 +32,8 @@
     ];
   };
 
-  # Original install version,
-  # This is only used by some packages for backwards compatibility.
-  # use channels if you want to update package versions.
-  # DO NOT UPDATE THIS UNLESS YOU KNOW WHAT YOU ARE DOING
-  system.stateVersion = "25.05";
+  # The NixOS release this host was installed with. Controls a handful of
+  # backwards-compatibility defaults; only change it when deliberately
+  # migrating defaults between releases.
+  system.stateVersion = "26.05";
 }

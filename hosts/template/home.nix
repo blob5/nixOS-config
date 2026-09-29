@@ -23,5 +23,7 @@
   # Host-specific home-manager settings
   home.username = userSettings.username;
   home.homeDirectory = userSettings.homeDirectory;
-  home.stateVersion = "25.11";
+  # Home Manager release defaults for backwards compatibility; only bump when
+  # deliberately migrating to a new release's defaults.
+  home.stateVersion = "26.05";
 }
