@@ -8,7 +8,6 @@
     ../common/system/base.nix
 
     ## Services
-    ../../modules/services/nixos/restic.nix
     ../../modules/virtualization/virtualization.nix
     
     ## Drivers
