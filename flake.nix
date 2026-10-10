@@ -128,6 +128,9 @@
               home-manager.sharedModules = [
                 inputs.nixcord.homeModules.nixcord
                 inputs.stylix.homeModules.stylix
+                # Stylix overlays are incompatible with `useGlobalPkgs` and would
+                # otherwise set `nixpkgs.overlays` in the Home Manager context.
+                { stylix.overlays.enable = false; }
               ];
 
               home-manager.extraSpecialArgs = {
