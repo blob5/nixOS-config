@@ -10,9 +10,6 @@
   imports = [
     ../common/home/desktop.nix
 
-    # Programs
-    ../../modules/programs/terminals/wezterm/wezterm.nix
-
     # Desktop
     ../../modules/desktop/compositors/default.nix
 

@@ -14,7 +14,6 @@ This setup is modular but still tailored to my personal environment. While I don
   - [Niri](https://github.com/sodiboo/niri-flake)
 - **Terminal Emulators**:
   - [Kitty](https://sw.kovidgoyal.net/kitty/)
-  - [WezTerm](https://wezfurlong.org/wezterm/)
 - **Text Editors**:
   - [VSCode](https://code.visualstudio.com/)
 - **Shell**: [ZSH](https://ohmyz.sh/)
