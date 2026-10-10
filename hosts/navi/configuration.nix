@@ -33,8 +33,6 @@ in
     ../../modules/desktop/compositors/system.nix
   ];
 
-  services.hardware.openrgb.motherboard = "amd";
-  services.hardware.openrgb.startupProfile = "/home/blob/.config/OpenRGB/gaming.orp";
   hardware.i2c.enable = true;
 
   services.flatpak.enable = true;

@@ -19,7 +19,6 @@
     username = "blob";
     name = "blob";
     homeDirectory = "/home/blob";
-    dotfilesDir = "~/.config/nixos";
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -38,7 +37,7 @@
   };
 
   # This is mostly used to reference the location of the source files outside of the Nix store
-  # For example, the waybar-dev alias in zsh.nix configuration files
+  # For example, the nh flake path in CLI-tools.nix
   flakeRoot = "$HOME/.config/nixos";
 
   bootloader = {

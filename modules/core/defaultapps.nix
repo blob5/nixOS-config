@@ -30,7 +30,7 @@
     # PDF files → Zen Browser
     "application/pdf" = [ "zen-twilight.desktop" ];
 
-    "x-scheme-handler/terminal" = [ "wezterm.desktop" ];
+    "x-scheme-handler/terminal" = [ "kitty.desktop" ];
     "x-scheme-handler/steam" = [ "steam.desktop" ];
   };
 }
