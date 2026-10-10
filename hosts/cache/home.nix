@@ -21,7 +21,7 @@
   home = {
     packages = with pkgs; [
       # Quickshell Noctalia configuration
-      inputs.noctalia.packages.${pkgs.system}.default
+      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       # Media & Applications
       nautilus # File manager

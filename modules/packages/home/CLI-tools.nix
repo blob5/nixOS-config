@@ -4,7 +4,7 @@
   home = {
     packages = with pkgs; [
         
-      inputs.pyroclear.packages.${pkgs.system}.default
+      inputs.pyroclear.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       # CLI tools
       btop

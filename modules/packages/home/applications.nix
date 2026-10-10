@@ -9,13 +9,13 @@
   home = {
     packages = with pkgs; [
       # Quickshell Noctalia configuration
-      inputs.noctalia.packages.${pkgs.system}.default
+      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     
       # skwd-wall wallpaper application
-      inputs.skwd-wall.packages.${pkgs.system}.default
+      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
         
       # music player for subsonic      
-      inputs.psysonic.packages.${pkgs.system}.psysonic
+      inputs.psysonic.packages.${pkgs.stdenv.hostPlatform.system}.psysonic
       
       # Media & Applications
       nautilus # File manager
