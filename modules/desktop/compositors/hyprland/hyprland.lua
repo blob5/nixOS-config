@@ -82,17 +82,17 @@ hl.config({
     misc = {
         force_default_wallpaper = 1,
         disable_hyprland_logo = true,
-        vrr = false,
+        vrr = 0,
     },
 
-    windowrulev2 = {
-        "float, class:^(waypaper)$",
-        "stayfocused, class:^(pinentry-).*",
-        "float, class:^(org\\.gnome\\.Calculator)$",
-        "size 360 616, class:^(org\\.gnome\\.Calculator)$",
-        "move 50% 50%, class:^(org\\.gnome\\.Calculator)$",        
-    }
 })
+
+-- Window Rules --
+hl.window_rule({ match = { class = "^(waypaper)$" },                  float = true })
+hl.window_rule({ match = { class = "^(pinentry-).*" },                stay_focused = true })
+hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" },  float = true })
+hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" },  size = { 360, 616 } })
+hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" },  center = true })
 
 -- ====================
 -- ANIMATIONS & BEZIERS
@@ -127,7 +127,6 @@ hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
 -- Application / Window controls
 hl.bind("SUPER + Q", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + C", hl.dsp.window.close())
-hl.bind("SUPER + M", hl.dsp.exit())
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
