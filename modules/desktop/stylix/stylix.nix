@@ -1,3 +1,4 @@
+
 {
   config,
   pkgs,
@@ -10,12 +11,15 @@
 
   stylix.autoEnable = false;
 
-  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
+  # Custom Catppuccin Mocha Plus palette
+  stylix.base16Scheme = ./base16-colorscheme.yaml;
 
   stylix.polarity = "dark";
+
   stylix.targets = {
     gtk.enable = true;
     kde.enable = true;
+    kitty.enable = true;
     qt = {
       enable = true;
       platform = "qtct";
@@ -23,7 +27,8 @@
     vesktop.enable = true;
   };
 
-  # Fix for theming in some KDE apps. Thanks to https://github.com/nix-community/stylix/issues/1958#issuecomment-3607824025
+  # Fix for theming in some KDE apps.
+  # Thanks to https://github.com/nix-community/stylix/issues/1958#issuecomment-3607824025
   xdg.configFile.kdeglobals.source =
     let
       themePackage = builtins.head (
@@ -74,5 +79,4 @@
       name = "Noto Color Emoji";
     };
   };
-
 }
