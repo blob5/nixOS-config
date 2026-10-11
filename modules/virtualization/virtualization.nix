@@ -8,10 +8,9 @@
 {
   programs.dconf.enable = true;
 
+  # libvirtd, kvm, and input are already provided by host settings; only add
+  # the GPU groups required for passthrough and Looking Glass.
   users.users.${userSettings.username}.extraGroups = lib.mkAfter [
-    "libvirtd"
-    "kvm"
-    "input"
     "video"
     "render"
   ];

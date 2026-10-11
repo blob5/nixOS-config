@@ -26,7 +26,7 @@
       "docker"
       "wireshark"
       "syncthing"
-      "libvirt"
+      "libvirtd"
       "kvm"
       "input"
       "i2c"
