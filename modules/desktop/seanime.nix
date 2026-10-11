@@ -1,6 +1,8 @@
-{ pkgs, customMpv, ... }:
+{ pkgs, ... }:
 
 let
+  mpv-with-vapoursynth = import ../packages/home/mpv-with-vapoursynth.nix pkgs;
+
   seanime-open = pkgs.writeShellScriptBin "seanime-open" ''
     # function to decode url in parameter to be able to pass it to media player
     function urldecode() { : "''${*//+/ }"; echo -e "''${_//%/\\x}"; }
@@ -8,9 +10,8 @@ let
     if [[ "$1" == "seanime:"* ]]; then
         ref=''${1#seanime://stream?}
         url=$(urldecode "$ref")
-        
-        # see entertainment.nix for the custom mpv with vapoursynth support
-        ${customMpv}/bin/mpv "''${url}"
+
+        ${mpv-with-vapoursynth}/bin/mpv "''${url}"
     else
         ${pkgs.xdg-utils}/bin/xdg-open "$1"
     fi
