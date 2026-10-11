@@ -42,20 +42,37 @@
       url = "github:xddxdd/nix-cachyos-kernel/release";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     pyroclear = {
-        url = "github:shreyanth-sureshkrishnaa/pyroclear";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:shreyanth-sureshkrishnaa/pyroclear";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     skwd-wall = {
       url = "github:liixini/skwd-wall/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     psysonic = {
-        url = "github:psysonic/psysonic/release";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:psysonic/psysonic/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Zsh plugins pinned as non-flake inputs so they are recorded in flake.lock
+    # with content hashes instead of being fetched impurely via builtins.fetchGit.
+    zsh-colored-man-pages = {
+      url = "github:ael-code/zsh-colored-man-pages/57bdda68e52a09075352b18fa3ca21abd31df4cb";
+      flake = false;
+    };
+
+    zsh-syntax-highlighting = {
+      url = "github:zsh-users/zsh-syntax-highlighting/932e29a0c75411cb618f02995b66c0a4a25699bc";
+      flake = false;
+    };
+
+    pure = {
+      url = "github:sindresorhus/pure/8ec575c886c8bb33a87f80b9710ee5e379a0b589";
+      flake = false;
     };
   };
 

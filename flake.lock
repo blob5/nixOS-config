@@ -462,6 +462,23 @@
         "type": "github"
       }
     },
+    "pure": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1604257941,
+        "narHash": "sha256-GyM5IwVas9Rr8VbWieL5wf97h6g6wU55Kwg3Tt9CnmQ=",
+        "owner": "sindresorhus",
+        "repo": "pure",
+        "rev": "8ec575c886c8bb33a87f80b9710ee5e379a0b589",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sindresorhus",
+        "repo": "pure",
+        "rev": "8ec575c886c8bb33a87f80b9710ee5e379a0b589",
+        "type": "github"
+      }
+    },
     "pyroclear": {
       "inputs": {
         "nixpkgs": [
@@ -491,11 +508,14 @@
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
         "psysonic": "psysonic",
+        "pure": "pure",
         "pyroclear": "pyroclear",
         "skwd-wall": "skwd-wall",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "zsh-colored-man-pages": "zsh-colored-man-pages",
+        "zsh-syntax-highlighting": "zsh-syntax-highlighting"
       }
     },
     "skwd-wall": {
@@ -707,6 +727,40 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
+        "type": "github"
+      }
+    },
+    "zsh-colored-man-pages": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1554205411,
+        "narHash": "sha256-087bNmB5gDUKoSriHIjXOVZiUG5+Dy9qv3D69E8GBhs=",
+        "owner": "ael-code",
+        "repo": "zsh-colored-man-pages",
+        "rev": "57bdda68e52a09075352b18fa3ca21abd31df4cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ael-code",
+        "repo": "zsh-colored-man-pages",
+        "rev": "57bdda68e52a09075352b18fa3ca21abd31df4cb",
+        "type": "github"
+      }
+    },
+    "zsh-syntax-highlighting": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1582925650,
+        "narHash": "sha256-gOG0NLlaJfotJfs+SUhGgLTNOnGLjoqnUp54V9aFJg8=",
+        "owner": "zsh-users",
+        "repo": "zsh-syntax-highlighting",
+        "rev": "932e29a0c75411cb618f02995b66c0a4a25699bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zsh-users",
+        "repo": "zsh-syntax-highlighting",
+        "rev": "932e29a0c75411cb618f02995b66c0a4a25699bc",
         "type": "github"
       }
     }
