@@ -15,7 +15,7 @@
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
   nix.settings.nix-path = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
   
-  # allow editing hosts file
+  # Restrict /etc/hosts to root-only read/write access (mode 0600).
   environment.etc.hosts.mode = "0600";
 
   nix.settings = {

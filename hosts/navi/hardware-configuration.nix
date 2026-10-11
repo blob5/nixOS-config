@@ -41,8 +41,8 @@
     device = "/dev/disk/by-uuid/1B20-EFED";
     fsType = "vfat";
     options = [
-      "fmask=0022"
-      "dmask=0022"
+      "fmask=0077"
+      "dmask=0077"
     ];
   };
 

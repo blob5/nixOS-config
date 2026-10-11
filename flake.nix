@@ -153,7 +153,6 @@
               home-manager.extraSpecialArgs = {
                 inherit inputs;
                 inherit hostSettings;
-                systemSettings = hostSettings;
                 inherit userSettings;
               };
             }
@@ -161,14 +160,13 @@
           specialArgs = {
             inherit inputs;
             inherit hostSettings;
-            systemSettings = hostSettings;
             inherit userSettings;
           };
         };
     in
     {
       # Set a standard formatter
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
 
       # Generate configurations for all hosts
       nixosConfigurations = nixpkgs.lib.mapAttrs mkNixosConfiguration hosts;
