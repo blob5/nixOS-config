@@ -5,7 +5,8 @@
   role = "desktop"; # "desktop", "laptop", or "server"
   timezone = "Europe/Amsterdam"; # The timezone of the machine, e.g. "Europe/Amsterdam" or "America/New_York"
   locale = "en_US.UTF-8"; # The locale of the machine, e.g. "en_US.UTF-8" or "de_DE.UTF-8"
-  version = "25.11";
+  stateVersion = "26.05"; # NixOS and Home Manager compatibility defaults
+  grubVersionLabel = "25.11"; # cosmetic label shown in the GRUB boot menu
   compositor = ""; # e.g. "hyprland" or "niri"
   gpgkey = "CHANGE_ME"; # gpg key used for things like signing commits.
   cudaSupport = false; # Set to true if the machine has an NVIDIA GPU and you want to enable CUDA support

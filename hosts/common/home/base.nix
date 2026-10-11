@@ -1,4 +1,4 @@
-{ ... }:
+{ hostSettings, ... }:
 
 {
   imports = [
@@ -11,4 +11,8 @@
     ../../../modules/packages/home/CLI-tools.nix
     ../../../modules/packages/home/home-manager.nix
   ];
+
+  # Home Manager compatibility defaults; only bump when deliberately
+  # migrating defaults between releases.
+  home.stateVersion = hostSettings.stateVersion;
 }

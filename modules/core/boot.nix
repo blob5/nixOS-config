@@ -37,7 +37,7 @@ in
           {
             name = "nixos";
             lineTop = "NixOS (${hostSettings.fileSystemCreationDate})";
-            lineBottom = "Survival Mode, No Cheats, Version: ${hostSettings.version}";
+            lineBottom = "Survival Mode, No Cheats, Version: ${hostSettings.grubVersionLabel}";
             imgName = "nixos";
           }
         ];

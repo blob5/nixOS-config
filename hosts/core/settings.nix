@@ -4,7 +4,8 @@
   role = "server";
   timezone = "Europe/Amsterdam";
   locale = "en_US.UTF-8";
-  version = "25.11";
+  stateVersion = "26.05"; # NixOS and Home Manager compatibility defaults
+  grubVersionLabel = "25.11"; # cosmetic label shown in the GRUB boot menu
   fileSystemCreationDate = "25 August 18:10:04 2025";
   compositor = "";
   gpgkey = "D0B3D754796436E2";

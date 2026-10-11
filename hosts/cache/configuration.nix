@@ -31,9 +31,4 @@
       intel-vaapi-driver
     ];
   };
-
-  # The NixOS release this host was installed with. Controls a handful of
-  # backwards-compatibility defaults; only change it when deliberately
-  # migrating defaults between releases.
-  system.stateVersion = "26.05";
 }
