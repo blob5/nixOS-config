@@ -37,10 +37,6 @@
     ];
   };
 
-  # This is mostly used to reference the location of the source files outside of the Nix store
-  # For example, the nh flake path in CLI-tools.nix
-  flakeRoot = "$HOME/.config/nixos";
-
   bootloader = {
     efiSupport = true;
     device = "nodev";

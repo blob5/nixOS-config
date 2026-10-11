@@ -1,4 +1,4 @@
-{ inputs, pkgs, hostSettings, ... }:
+{ inputs, pkgs, userSettings, ... }:
 {
 
   home = {
@@ -39,7 +39,7 @@
   # Nix search for CLI
   programs.nh = {
     enable = true;
-    flake = "${hostSettings.flakeRoot}";
+    flake = "${userSettings.homeDirectory}/.config/nixos";
   };
   
   programs.fresh-editor = {
