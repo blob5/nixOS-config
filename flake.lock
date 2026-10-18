@@ -139,6 +139,26 @@
         "type": "github"
       }
     },
+    "fluxer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792350781,
+        "narHash": "sha256-hOT9BVBzvYky2jy9EeFf3OqF+sorYZB5CudVeTvPXeA=",
+        "owner": "Hy4ri",
+        "repo": "fluxer-flake",
+        "rev": "83bfc73cb200be6d162147b9451192f8b2d7c3ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hy4ri",
+        "repo": "fluxer-flake",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -501,6 +521,7 @@
     },
     "root": {
       "inputs": {
+        "fluxer": "fluxer",
         "home-manager": "home-manager",
         "minegrub-world-sel-theme": "minegrub-world-sel-theme",
         "nix-cachyos-kernel": "nix-cachyos-kernel",

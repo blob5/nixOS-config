@@ -17,6 +17,9 @@
       # music player for subsonic      
       inputs.psysonic.packages.${pkgs.stdenv.hostPlatform.system}.psysonic
       
+      # Fluxer chat app
+      inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.default
+      
       # Media & Applications
       nautilus # File manager
       kdePackages.ark # Archive manager
