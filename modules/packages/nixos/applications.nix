@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
 
     # Applications
-    better-control
     waypaper
     networkmanagerapplet
     wireshark
