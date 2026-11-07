@@ -79,6 +79,11 @@
       url = "github:sindresorhus/pure/8ec575c886c8bb33a87f80b9710ee5e379a0b589";
       flake = false;
     };
+    
+    amethyst-mod-manager = {
+        url = "github:ChrisDKN/Amethyst-Mod-Manager";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
