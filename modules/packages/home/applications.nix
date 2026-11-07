@@ -13,12 +13,13 @@
     
       # skwd-wall wallpaper application
       inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
-        
-      # music player for subsonic      
-      inputs.psysonic.packages.${pkgs.stdenv.hostPlatform.system}.psysonic
-      
+              
       # Fluxer chat app
       inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.default
+      
+      # Ametyst mod manager
+      inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+
       
       # Media & Applications
       nautilus # File manager

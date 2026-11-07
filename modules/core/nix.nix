@@ -32,7 +32,6 @@
       "https://nix-community.cachix.org"
       "https://hyprland.cachix.org"
       "https://noctalia.cachix.org" # noctalia shell
-      "https://psysonic.cachix.org" # psysonic music player
       "https://cache.lantian.pub/lantian" # cachy linux kernel
     ];
     trusted-public-keys = [
@@ -40,7 +39,6 @@
       "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "psysonic.cachix.org-1:M9cQyQ7tgvUWOQ5Pyt8ozlMoPLtOZir6MfRuTH9/VYA="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
