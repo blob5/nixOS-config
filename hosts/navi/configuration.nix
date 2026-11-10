@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   blender = pkgs.symlinkJoin {
@@ -61,6 +61,9 @@ in
     opentabletdriver
     openrgb-with-all-plugins
     krita
+    
+    # Ametyst mod manager
+    inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     darktable # color grading
     pwntools

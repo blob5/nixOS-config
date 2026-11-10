@@ -17,10 +17,6 @@
       # Fluxer chat app
       inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.default
       
-      # Ametyst mod manager
-      inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-      
       # Media & Applications
       nautilus # File manager
       kdePackages.ark # Archive manager
