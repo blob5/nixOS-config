@@ -14,5 +14,6 @@
     pavucontrol
     blueman
     wlsunset
+    zenity
   ];
 }
