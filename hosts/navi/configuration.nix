@@ -56,7 +56,7 @@ in
   hardware.firmware = [ pkgs.linux-firmware ];
 
   # Host-specific system packages
-  environment.systemPackages = with pkgs
+  environment.systemPackages = with pkgs; [
     openrgb-with-all-plugins
     
     # Ametyst mod manager
