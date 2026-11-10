@@ -56,22 +56,16 @@ in
   hardware.firmware = [ pkgs.linux-firmware ];
 
   # Host-specific system packages
-  environment.systemPackages = with pkgs; [
-    # Drawing
-    opentabletdriver
+  environment.systemPackages = with pkgs
     openrgb-with-all-plugins
-    krita
     
     # Ametyst mod manager
     inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     darktable # color grading
-    pwntools
-    gdb
     blender
     davinci-resolve
-    ungoogled-chromium # for wooting
+    # ungoogled-chromium # for wooting
     gale
-    ollama
   ];
 }
