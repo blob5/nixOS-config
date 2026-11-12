@@ -1,16 +1,31 @@
-# Shared custom mpv built with VapourSynth support. Used both by the
-# entertainment package list and the Seanime URL handler so the two stay in
-# sync without an implicit `_module.args` dependency.
+# Shared custom mpv built with VapourSynth support.
+# Used by both the entertainment package list and Seanime.
+
 pkgs:
-pkgs.mpv.override {
-  mpv-unwrapped = pkgs.mpv-unwrapped.override {
-    vapoursynthSupport = true;
-    alsaSupport = true;
-    pulseSupport = true;
-    pipewireSupport = true;
+
+let
+  mpv = pkgs.mpv.override {
+    mpv-unwrapped = pkgs.mpv-unwrapped.override {
+      vapoursynthSupport = true;
+      alsaSupport = true;
+      pulseSupport = true;
+      pipewireSupport = true;
+    };
+
+    scripts = with pkgs.mpvScripts; [
+      modernz
+      mpris
+    ];
   };
-  scripts = with pkgs.mpvScripts; [
-    modernz
-    mpris
-  ];
+in
+pkgs.symlinkJoin {
+  name = "mpv-with-vapoursynth";
+  paths = [ mpv ];
+
+  nativeBuildInputs = [ pkgs.makeWrapper ];
+
+  postBuild = ''
+    wrapProgram "$out/bin/mpv" \
+      --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [ pkgs.vapoursynth ]}"
+  '';
 }
