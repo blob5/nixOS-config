@@ -84,6 +84,11 @@
         url = "github:ChrisDKN/Amethyst-Mod-Manager";
         inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    lazyflakes = {
+        url = "github:MaJDa-sh/lazyflakes";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
