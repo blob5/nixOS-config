@@ -37,17 +37,6 @@ in
 
   services.flatpak.enable = true;
 
-  networking = {
-    interfaces = {
-      enp42s0 = {
-        wakeOnLan.enable = true;
-      };
-    };
-    firewall = {
-      allowedUDPPorts = [ 9 ]; # required for wake on lan
-    };
-  };
-
   hardware.wooting.enable = true;
   services.lact.enable = true; # AMD overclocking tool
   hardware.amdgpu.overdrive.enable = true; # Enable AMD overclocking functionality
