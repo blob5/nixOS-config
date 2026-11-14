@@ -25,7 +25,6 @@
       "wheel"
       "docker"
       "wireshark"
-      "syncthing"
       "libvirtd"
       "kvm"
       "input"
