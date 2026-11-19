@@ -6,9 +6,6 @@
       
       inputs.pyroclear.packages.${pkgs.stdenv.hostPlatform.system}.default
       
-      # TUI for nixpkgs
-      inputs.lazyflakes.packages.${pkgs.stdenv.hostPlatform.system}.default
-
       # CLI tools
       btop
       aria2
