@@ -47,7 +47,6 @@
       };
       webScreenShareFixes.enable = true;
       webKeybinds.enable = true;
-      youtubeAdblock.enable = true;
       startupTimings.enable = true;
       relationshipNotifier = {
         enable = true;
