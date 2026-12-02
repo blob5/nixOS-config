@@ -41,7 +41,6 @@
       l = "ls -l --color=auto";
       tree = "eza --tree --git-ignore";
       man = "batman"; # colored man
-      tf = "tail -f \"$@\" | bat --paging=never -l log";
       fdb = "fd -X bat"; # fd with bat preview
       rgb = "batgrep"; # ripgrep with bat preview
       fzf = "fzf --preview \"bat --color=always --style=numbers --line-range=:500 {}\""; # fzf with bat preview panel
@@ -107,7 +106,7 @@
 
       # Add custom functions
       function mkcd() {
-        mkdir -p "$1" && cd "$1"
+        mkdir -p "$1" && builtin cd "$1"
       }
 
       function extract() {
@@ -133,12 +132,17 @@
 
       # Quick directory navigation
       function qcd() {
-        cd "$(find . -type d | fzf)"
+        builtin cd "$(find . -type d | fzf)"
       }
 
       # Quick grep
       function qgrep() {
         grep -r "$1" . | fzf
+      }
+
+      # tail -f through bat; a function because aliases cannot take arguments
+      function tf() {
+        tail -f "$@" | bat --paging=never -l log
       }
 
       eval "$(zoxide init zsh)"
@@ -151,16 +155,13 @@
       share = true;
     };
 
+    # zsh-syntax-highlighting is loaded via `syntaxHighlighting.enable` above,
+    # which Home Manager sources after all plugins (the correct order).
     plugins = [
       {
         name = "zsh-colored-man-pages";
         file = "colored-man-pages.plugin.zsh";
         src = inputs.zsh-colored-man-pages;
-      }
-      {
-        name = "zsh-syntax-highlighting";
-        file = "zsh-syntax-highlighting.zsh";
-        src = inputs.zsh-syntax-highlighting;
       }
       {
         name = "pure";

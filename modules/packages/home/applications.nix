@@ -16,6 +16,9 @@
               
       # Fluxer chat app
       inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+      # LM Studio local model manager
+      lmstudio
       
       # Media & Applications
       nautilus # File manager
@@ -25,7 +28,6 @@
       qbittorrent # Torrent client
       vlc # Media player
       foliate # E reader
-      superfile # Terminal file manager
       obsidian # Note-taking app
       moonlight-qt # Game streaming client
       heroic # Game launcher
@@ -33,7 +35,7 @@
       element-desktop # Matrix client
       gnome-calculator
       baobab # Disk usage analyzer
-      tesseract4 # image to text engine
+      tesseract # image to text engine
       signal-desktop # Encrypted messaging app
       solaar # Logitech device manager
       proton-vpn-cli

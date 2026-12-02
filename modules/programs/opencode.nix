@@ -3,15 +3,17 @@
   home.packages = with pkgs; [
     uv
     opencode
-    lmstudio
     # LSP servers (now at top-level; nodePackages removed)
     typescript-language-server
     vscode-langservers-extracted  # provides HTML, CSS, JSON, ESLint, etc.
   ];
 
   xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
+    "$schema" = "https://opencode.ai/config.json";
 
-    mcp = {
+    # V2 nests servers under mcp.servers; names placed directly under mcp
+    # are a deprecated V1 shape.
+    mcp.servers = {
       nixos = {
         type = "local";
         command = [ "uvx" "mcp-nixos" ];
@@ -22,10 +24,20 @@
       };
     };
 
-    permission = {
-      webfetch = "allow";
-      websearch = "allow";
-    };
+    # V2 permission rules; the old `permission = { webfetch = "allow"; }`
+    # map shape is deprecated.
+    permissions = [
+      {
+        action = "webfetch";
+        resource = "*";
+        effect = "allow";
+      }
+      {
+        action = "websearch";
+        resource = "*";
+        effect = "allow";
+      }
+    ];
 
     # LSP configuration – each server must include 'extensions'
     lsp = {
