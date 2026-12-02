@@ -14,9 +14,6 @@
   # Ensure legacy tools like nix-env/nix-shell use the flake input
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
   nix.settings.nix-path = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
-  
-  # Restrict /etc/hosts to root-only read/write access (mode 0600).
-  environment.etc.hosts.mode = "0600";
 
   nix.settings = {
     experimental-features = [
