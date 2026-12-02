@@ -29,5 +29,5 @@
 
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
-  programs.virt-manager.enable = true;
+  programs.virt-manager.enable = true; # virt-manager to connect to libvirt on core
 }
