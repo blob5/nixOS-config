@@ -34,6 +34,7 @@
       yazi # file manager
       yt-dlp # youtube downloader
       dig # domain name server
+      openssl # Cryptographic library
     ];
   };
   # Nix search for CLI
