@@ -495,27 +495,6 @@
         "type": "github"
       }
     },
-    "psysonic": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792964179,
-        "narHash": "sha256-e+jnQ6Z9FON4ZJ/zI/ZF8nRhoaTOGZCd+GE8N4g9mmo=",
-        "owner": "psysonic",
-        "repo": "psysonic",
-        "rev": "d889daf7081ab72ad9745644939e1ed289876809",
-        "type": "github"
-      },
-      "original": {
-        "owner": "psysonic",
-        "ref": "release",
-        "repo": "psysonic",
-        "type": "github"
-      }
-    },
     "pure": {
       "flake": false,
       "locked": {
@@ -563,15 +542,13 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "psysonic": "psysonic",
         "pure": "pure",
         "pyroclear": "pyroclear",
         "skwd-wall": "skwd-wall",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
         "zen-browser": "zen-browser",
-        "zsh-colored-man-pages": "zsh-colored-man-pages",
-        "zsh-syntax-highlighting": "zsh-syntax-highlighting"
+        "zsh-colored-man-pages": "zsh-colored-man-pages"
       }
     },
     "skwd-wall": {
@@ -800,23 +777,6 @@
         "owner": "ael-code",
         "repo": "zsh-colored-man-pages",
         "rev": "57bdda68e52a09075352b18fa3ca21abd31df4cb",
-        "type": "github"
-      }
-    },
-    "zsh-syntax-highlighting": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1582925650,
-        "narHash": "sha256-gOG0NLlaJfotJfs+SUhGgLTNOnGLjoqnUp54V9aFJg8=",
-        "owner": "zsh-users",
-        "repo": "zsh-syntax-highlighting",
-        "rev": "932e29a0c75411cb618f02995b66c0a4a25699bc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-syntax-highlighting",
-        "rev": "932e29a0c75411cb618f02995b66c0a4a25699bc",
         "type": "github"
       }
     }

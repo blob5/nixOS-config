@@ -1,6 +1,25 @@
 {
   description = "NixOS";
 
+  # Substituters used by this flake's inputs. Nix asks for confirmation the
+  # first time, so a fresh install does not need --option flags.
+  nixConfig = {
+    extra-substituters = [
+      "https://cache.flox.dev"
+      "https://nix-community.cachix.org"
+      "https://hyprland.cachix.org"
+      "https://noctalia.cachix.org"
+      "https://cache.lantian.pub/lantian" # cachyos kernel
+    ];
+    extra-trusted-public-keys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
@@ -40,7 +59,8 @@
 
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
-      # don't override the nixpkgs input'
+      # Do not override the nixpkgs input: the pinned overlay needs this
+      # flake's own nixpkgs revision to hit the upstream binary cache.
     };
 
     pyroclear = {
@@ -53,14 +73,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    psysonic = {
-      url = "github:psysonic/psysonic/release";
+    fluxer = {
+      url = "github:Hy4ri/fluxer-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
-    fluxer = {
-        url = "github:Hy4ri/fluxer-flake";
-        inputs.nixpkgs.follows = "nixpkgs";
+
+    amethyst-mod-manager = {
+      url = "github:ChrisDKN/Amethyst-Mod-Manager";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Zsh plugins pinned as non-flake inputs so they are recorded in flake.lock
@@ -70,19 +90,9 @@
       flake = false;
     };
 
-    zsh-syntax-highlighting = {
-      url = "github:zsh-users/zsh-syntax-highlighting/932e29a0c75411cb618f02995b66c0a4a25699bc";
-      flake = false;
-    };
-
     pure = {
       url = "github:sindresorhus/pure/8ec575c886c8bb33a87f80b9710ee5e379a0b589";
       flake = false;
-    };
-    
-    amethyst-mod-manager = {
-        url = "github:ChrisDKN/Amethyst-Mod-Manager";
-        inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -98,7 +108,8 @@
 
       importHostSettings = hostName: import (hostsDir + "/${hostName}/settings.nix");
 
-      # Discover hosts from ./hosts/*/settings.nix and allow per-host opt-out.
+      # Discover hosts from ./hosts/*/settings.nix; a host can opt out of the
+      # flake outputs with `enable = false` in its settings.nix.
       hosts =
         let
           hostEntries = builtins.readDir hostsDir;
@@ -106,7 +117,6 @@
             name:
             hostEntries.${name} == "directory"
             && builtins.pathExists (hostsDir + "/${name}/settings.nix")
-            && name != "template"
             && ((importHostSettings name).enable or true)
           ) (builtins.attrNames hostEntries);
         in
@@ -147,9 +157,13 @@
               home-manager.useGlobalPkgs = true;
 
               home-manager.users.${userSettings.username} =
-                { config, ... }:
+                { ... }:
                 {
                   imports = [ ./hosts/${hostName}/home.nix ];
+
+                  # Set once here instead of repeating in every home.nix.
+                  home.username = userSettings.username;
+                  home.homeDirectory = userSettings.homeDirectory;
                 };
 
               home-manager.sharedModules = [
@@ -176,7 +190,10 @@
     in
     {
       # Set a standard formatter
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+      formatter = nixpkgs.lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-linux"
+      ] (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
       # Generate configurations for all hosts
       nixosConfigurations = nixpkgs.lib.mapAttrs mkNixosConfiguration hosts;
