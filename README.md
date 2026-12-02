@@ -19,7 +19,7 @@ This setup is modular but still tailored to my personal environment. While I don
 - **Shell**: [ZSH](https://ohmyz.sh/)
 - **Application Launcher**: [Rofi](https://github.com/davatorium/rofi)
 - **Status Bar**: [noctalia shell](https://github.com/noctalia-dev/noctalia-shell)
-- **Theming**: Native Home Manager GTK/Qt theming
+- **Theming**: [Stylix](https://github.com/nix-community/stylix) with a custom Catppuccin Mocha palette
 
 ## ✅ Requirements
 
@@ -76,8 +76,11 @@ rebuild
 
 *First install*, pass substituters explicitly since `nix.conf` from this flake hasn't been applied yet:
 ```bash
-SUBS="https://cache.nixos.org https://cache.flox.dev https://nix-community.cachix.org https://hyprland.cachix.org https://attic.xuyh0120.win/lantian https://noctalia.cachix.org"
-KEYS="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+SUBS="https://cache.nixos.org https://cache.flox.dev https://nix-community.cachix.org https://hyprland.cachix.org https://cache.lantian.pub/lantian https://noctalia.cachix.org"
+KEYS="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+
+> The flake also declares these substituters and keys in its `nixConfig`;
+> accepting the trust prompt on first use configures the caches automatically.
 
 sudo nixos-install --flake .#<name> \
   --option substituters "$SUBS" \
@@ -91,7 +94,6 @@ sudo nixos-install --flake .#<name> \
 | `navi`   | Desktop | Hyprland / AMD |
 | `cyberia`| Laptop  | Niri / AMD |
 | `core`   | Server  | Headless |
-| `cache`  | Laptop  | Legacy |
 
 > Details live in `hosts/<name>/configuration.nix` and `hosts/<name>/settings.nix`.
 
@@ -103,15 +105,17 @@ sudo nixos-install --flake .#<name> \
 ├── flake.lock            # Flake input lockfile
 ├── README.md
 ├── hosts/                # Host-specific configurations
+│   ├── common/           # Shared system and home profiles
+│   │   ├── system/       # base.nix, graphical.nix
+│   │   └── home/         # base.nix, desktop.nix
 │   ├── cyberia/          # Laptop
 │   ├── navi/             # Desktop
 │   ├── core/             # Server
-│   ├── cache/            # Old Laptop
 │   └── template/         # Base template for new hosts
 └── modules/              # Modular configuration components
     ├── core/             # Core system configurations
     ├── desktop/          # Desktop environment configurations
-    ├── drivers/          # Hardware drivers (AMD, NVIDIA)
+    ├── drivers/          # Hardware drivers (AMD CPU/GPU, NVIDIA)
     ├── packages/         # Packages and configurations
     ├── programs/         # Application configurations
     ├── services/         # System services
