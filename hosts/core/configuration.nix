@@ -8,10 +8,10 @@
     ../common/system/base.nix
 
     ## Services
-    ../../modules/virtualization/virtualization.nix
+    ../../modules/virtualization/libvirtd.nix
 
     ## Drivers
-    ../../modules/drivers/amd.nix
+    ../../modules/drivers/amd-cpu.nix
 
   ];
   networking.firewall.allowedTCPPorts = [ 19400 ]; # for hyperion

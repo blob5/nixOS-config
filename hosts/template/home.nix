@@ -1,26 +1,14 @@
-{
-  config,
-  pkgs,
-  userSettings,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
-    # Programs
-    # ../../modules/programs/terminals/zsh/zsh.nix
-    # ../../modules/programs/git.nix
+    # Base user environment (shell, git, ssh, CLI tools)
+    ../common/home/base.nix
 
-    # Desktop
-    # ../../modules/desktop/fonts.nix
-    # ../../modules/desktop/stylix/stylix.nix
+    # Graphical hosts also want the desktop applications:
+    ../common/home/desktop.nix
 
-    # Packages
-    # ../../modules/packages/home/CLI-tools.nix
-    # ../../modules/packages/home/home-manager.nix
+    # Compositor configuration (matches `compositor` in settings.nix)
+    ../../modules/desktop/compositors/default.nix
   ];
-
-  # Host-specific home-manager settings
-  home.username = userSettings.username;
-  home.homeDirectory = userSettings.homeDirectory;
 }

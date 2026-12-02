@@ -8,7 +8,7 @@ let
         waylandSupport = true;
       })
     ];
-    buildInputs = [ pkgs.makeWrapper ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/blender \
         --set LD_PRELOAD "${pkgs.rocmPackages.rocm-comgr}/lib/libamd_comgr.so.3"
@@ -42,7 +42,6 @@ in
   hardware.amdgpu.overdrive.enable = true; # Enable AMD overclocking functionality
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  hardware.firmware = [ pkgs.linux-firmware ];
 
   # Host-specific system packages
   environment.systemPackages = with pkgs; [

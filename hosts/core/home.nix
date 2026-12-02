@@ -1,8 +1,4 @@
-{
-  pkgs,
-  userSettings,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -21,8 +17,4 @@
       hyperion-ng
     ];
   };
-
-  # Host-specific home-manager settings
-  home.username = userSettings.username;
-  home.homeDirectory = userSettings.homeDirectory;
 }
