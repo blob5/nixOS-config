@@ -88,7 +88,6 @@ hl.config({
 })
 
 -- Window Rules --
-hl.window_rule({ match = { class = "^(waypaper)$" },                  float = true })
 hl.window_rule({ match = { class = "^(pinentry-).*" },                stay_focused = true })
 hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" },  float = true })
 hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" },  size = { 360, 616 } })

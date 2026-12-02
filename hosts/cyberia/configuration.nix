@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs.uwsm = {
@@ -21,10 +21,6 @@
 
     ../../modules/desktop/compositors/system.nix
 
-  ];
-
-  environment.systemPackages = with pkgs; [
-    xwayland-satellite # For XWayland support
   ];
 
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;

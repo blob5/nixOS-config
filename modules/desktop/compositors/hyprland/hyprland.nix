@@ -7,7 +7,7 @@
 with lib;
 
 let
-  cfg = config.hyprland;
+  cfg = config.my.hyprland;
 
   # Helper to parse standard Hyprland monitor strings into Lua tables
   # Expects format: "name,resolution,position,scale[,transform,X]"
@@ -32,7 +32,7 @@ let
   monitorLua = concatStringsSep "\n" (map parseMonitorStr cfg.monitors);
 in
 {
-  options.hyprland = {
+  options.my.hyprland = {
     monitors = mkOption {
       type = types.listOf types.str;
       default = [ ];

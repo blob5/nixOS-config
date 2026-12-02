@@ -100,7 +100,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="zen"
+    match app-id="zen-twilight"
     default-column-width { proportion 0.7; }
 }
 
@@ -116,7 +116,7 @@ window-rule {
 
 // Maximize productivity apps
 window-rule {
-    match app-id="zen"
+    match app-id="zen-twilight"
     open-maximized true
 }
 
@@ -144,7 +144,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="zen" title="Picture-in-Picture"
+    match app-id="zen-twilight" title="Picture-in-Picture"
     open-floating true
     min-width 480
     min-height 270
@@ -293,12 +293,12 @@ hotkey-overlay {
 }
 
 // Spawn at startup
-spawn-at-startup "wl-paste" "--type" "text"
-spawn-at-startup "wl-paste" "--type" "image"
+// (hyprpolkitagent runs as a systemd user unit from the niri module, and the
+// one-shot wl-paste calls are gone: without --watch they exit immediately
+// and there is no clipboard manager to feed.)
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "noctalia"
 spawn-at-startup "skwd-walld"
-spawn-at-startup "hyprpolkitagent"
 
 // Key bindings
 binds {
@@ -356,7 +356,8 @@ binds {
     // Applications  
     "Mod+Backspace" { spawn "kitty"; }
     "Mod+R" { spawn "rofi" "-show" "drun" "-show-icons"; }
-    "Mod+G" { spawn "rofi -show calc -modi calc -no-show-match -no-sort -reuse-result -automatic-save-to-history"; }
+    // niri's spawn does not use a shell, so arguments must be passed separately
+    "Mod+G" { spawn "rofi" "-show" "calc" "-modi" "calc" "-no-show-match" "-no-sort" "-reuse-result" "-automatic-save-to-history"; }
     "Mod+E" { spawn "nautilus"; }
     "Mod+W" { spawn "skwd-wall-v2"; }
     "Mod+Shift+Ctrl+L" { spawn "noctalia" "msg" "session" "lock"; }
@@ -377,7 +378,7 @@ binds {
 
 // Cursor configuration
 cursor {
-    xcursor-theme "Adwaita"
+    xcursor-theme "Bibata-Modern-Classic" // matches home.pointerCursor
     xcursor-size 24
 }
 

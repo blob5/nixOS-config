@@ -1,7 +1,4 @@
-{
-  userSettings,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
@@ -10,6 +7,7 @@
     # Services
     ../../modules/services/home/easyeffects.nix
     ../../modules/services/home/udiskie.nix
+    ../../modules/services/home/openrgb.nix
 
     # Desktop
     ../../modules/desktop/compositors/default.nix
@@ -17,7 +15,7 @@
 
   ];
 
-  hyprland = {
+  my.hyprland = {
     monitors = [
       "DP-1,2560x1440@240,0x0,1"
       "DP-3,2560x1440@120,2560x-600,1,transform,3"
@@ -28,8 +26,4 @@
 
     accel_profile = "flat";
   };
-
-  # Host-specific home-manager settings
-  home.username = userSettings.username;
-  home.homeDirectory = userSettings.homeDirectory;
 }
