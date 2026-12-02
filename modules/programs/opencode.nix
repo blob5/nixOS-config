@@ -9,10 +9,7 @@
     vscode-langservers-extracted  # provides HTML, CSS, JSON, ESLint, etc.
   ];
 
-  xdg.configFile."opencode/config.json".text = builtins.toJSON {
-    plugin = [
-      "opencode-lmstudio@0.3.1"
-    ];
+  xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
 
     mcp = {
       nixos = {
