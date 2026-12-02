@@ -1,23 +1,32 @@
-{ hostSettings, pkgs, ... }:
+{
+  hostSettings,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  role = hostSettings.role or "desktop";
+  role = hostSettings.role;
   isGraphical = role != "server";
 in
 {
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages =
+    with pkgs;
+    [
 
-    # System Services
-    gnome-bluetooth
-    awww
-    brightnessctl
-    bluez
-    bluez-tools
-    lm_sensors
-    iw
-    home-manager
-    ddcutil # for controlling monitor settings
-  ];
+      # System Services
+      awww
+      brightnessctl
+      lm_sensors
+      iw
+      home-manager
+      ddcutil # for controlling monitor settings
+    ]
+    # bluez itself comes from hardware.bluetooth; these need a desktop.
+    ++ lib.optionals isGraphical [
+      gnome-bluetooth
+      bluez-tools
+    ];
 
   services.envfs.enable = true;
   services.fstrim.enable = true;
@@ -27,7 +36,7 @@ in
   services.input-remapper.enable = isGraphical;
   programs.zsh.enable = true;
   security.polkit.enable = true;
-  
+
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;

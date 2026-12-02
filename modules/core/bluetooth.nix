@@ -1,7 +1,14 @@
-{ pkgs, ... }:
+{
+  lib,
+  hostSettings,
+  pkgs,
+  ...
+}:
 
 {
-  hardware.bluetooth = {
+  # Bluetooth is only enabled on graphical machines; the headless server
+  # does not need the stack at all.
+  hardware.bluetooth = lib.mkIf (hostSettings.role != "server") {
     enable = true;
     powerOnBoot = true;
     package = pkgs.bluez;

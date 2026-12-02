@@ -7,15 +7,16 @@
 }:
 
 let
-  cpuVendor = hostSettings.cpuVendor or null;
+  cpuVendor = hostSettings.cpuVendor;
+  isGraphical = hostSettings.role != "server";
 in
 {
   boot.extraModulePackages =
     with config.boot.kernelPackages;
     lib.mkIf (cpuVendor == "amd") [ zenpower ];
 
-  # Enable Plymouth for a graphical boot splash
-  boot.plymouth = {
+  # Graphical boot splash; skipped on the headless server.
+  boot.plymouth = lib.mkIf isGraphical {
     enable = true;
     theme = lib.mkForce "dark_planet";
     themePackages = [ pkgs.adi1090x-plymouth-themes ];

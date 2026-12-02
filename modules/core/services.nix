@@ -1,9 +1,7 @@
-{ lib, hostSettings, ... }:
+{ hostSettings, ... }:
 
 let
-  servicesCfg = hostSettings.services or { };
-  dockerCfg = servicesCfg.docker or { };
-  role = hostSettings.role or "desktop";
+  role = hostSettings.role;
   isGraphical = role != "server";
 in
 
@@ -35,23 +33,12 @@ in
 
     gnome.gnome-keyring.enable = true;
 
-    xserver.enable = isGraphical;
-
     gvfs.enable = isGraphical; # for virtual filesystem support "trash, network shares, etc."
 
   };
 
-  virtualisation.docker.enable = dockerCfg.enable or false;
+  virtualisation.docker.enable = hostSettings.services.docker.enable;
 
-  # Prevent Docker service from starting at boot
-  systemd.services.docker.wantedBy = lib.mkForce [ ]; # disables autostart
-
-  # Allow the docker socket to trigger it on demand
-  systemd.sockets.docker.wantedBy = [ "sockets.target" ];
-
-  # Configure keymap for graphical hosts
-  services.xserver.xkb = lib.mkIf isGraphical {
-    layout = "us";
-    variant = "";
-  };
+  # Keep dockerd out of the boot path; docker.socket activates it on demand.
+  virtualisation.docker.enableOnBoot = false;
 }
