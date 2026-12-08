@@ -37,8 +37,7 @@ in
   programs.zsh.enable = true;
   security.polkit.enable = true;
 
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
+  # gpg-agent (pinentry, SSH support, TTLs) is managed by Home Manager in
+  # modules/programs/gpg.nix.
+  programs.gnupg.agent.enable = true;
 }
