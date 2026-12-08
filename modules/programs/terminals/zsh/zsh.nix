@@ -24,16 +24,14 @@
       online = "ping 1.1.1.1";
 
       # Shortcuts
-      f = "fresh";
+      t = "ttt";
       q = "exit";
       c = "pyroclear"; # or Ctrl+L
-      r = "code ~/.config/nixos 2>/dev/null";
       m = "micro";
       spf = "superfile";
       lg = "lazygit";
       ld = "lazydocker";
       ff = "fastfetch";
-      
 
       # Replace common commands with better alternatives
       cd = "z"; # zoxide for smarter directory navigation
@@ -69,83 +67,80 @@
 
     initContent = ''
 
-      # Global aliases for colored help output
-      alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
-      alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
+            # Global aliases for colored help output
+            alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
+            alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
 
-      myfsinfo() {
-        DEVICE=$(df / | awk 'NR==2 {print $1}')
-        sudo tune2fs -l "$DEVICE" | grep 'Filesystem created:'
-      }
+            myfsinfo() {
+              DEVICE=$(df / | awk 'NR==2 {print $1}')
+              sudo tune2fs -l "$DEVICE" | grep 'Filesystem created:'
+            }
 
-      # Pull request tracker for nixpkgs
-      nixpr() {
-		nixpkgs-track $1
-      }
+            # Pull request tracker for nixpkgs
+            nixpr() {
+      		nixpkgs-track $1
+            }
 
-      # Allow bang (!) history
-      setopt BANG_HIST
+            # Allow bang (!) history
+            setopt BANG_HIST
 
-      please() {
-        sudo $(fc -ln -1)
-      }
+            please() {
+              sudo $(fc -ln -1)
+            }
 
-      bindkey "^[[1;5C" forward-word  # ctrl+left arrow
-      bindkey "^[[1;5D" backward-word # ctrl+right arrow
-      bindkey "^H" backward-kill-word # ctrl+backspace
-      bindkey "^R" history-incremental-search-backward # ctrl+r history search
-      bindkey "^F" autosuggest-accept # ctrl+f accept autosuggestion
+            bindkey "^[[1;5C" forward-word  # ctrl+left arrow
+            bindkey "^[[1;5D" backward-word # ctrl+right arrow
+            bindkey "^H" backward-kill-word # ctrl+backspace
+            bindkey "^R" history-incremental-search-backward # ctrl+r history search
+            bindkey "^F" autosuggest-accept # ctrl+f accept autosuggestion
 
 
-      # Enable color support
-      export CLICOLOR=1
-      export LSCOLORS=GxFxCxDxBxegedabagaced
+            # Enable color support
+            export CLICOLOR=1
+            export LSCOLORS=GxFxCxDxBxegedabagaced
 
-      # Set default editor
-      export EDITOR=fresh
+            # Add custom functions
+            function mkcd() {
+              mkdir -p "$1" && builtin cd "$1"
+            }
 
-      # Add custom functions
-      function mkcd() {
-        mkdir -p "$1" && builtin cd "$1"
-      }
+            function extract() {
+              if [ -f "$1" ] ; then
+                case "$1" in
+                  *.tar.bz2)   tar xjf "$1"     ;;
+                  *.tar.gz)    tar xzf "$1"     ;;
+                  *.bz2)       bunzip2 "$1"     ;;
+                  *.rar)       unrar e "$1"     ;;
+                  *.gz)        gunzip "$1"      ;;
+                  *.tar)       tar xf "$1"      ;;
+                  *.tbz2)      tar xjf "$1"     ;;
+                  *.tgz)       tar xzf "$1"     ;;
+                  *.zip)       unzip "$1"       ;;
+                  *.Z)         uncompress "$1"  ;;
+                  *.7z)        7z x "$1"        ;;
+                  *)           echo "'$1' cannot be extracted via extract()" ;;
+                esac
+              else
+                echo "'$1' is not a valid file"
+              fi
+            }
 
-      function extract() {
-        if [ -f "$1" ] ; then
-          case "$1" in
-            *.tar.bz2)   tar xjf "$1"     ;;
-            *.tar.gz)    tar xzf "$1"     ;;
-            *.bz2)       bunzip2 "$1"     ;;
-            *.rar)       unrar e "$1"     ;;
-            *.gz)        gunzip "$1"      ;;
-            *.tar)       tar xf "$1"      ;;
-            *.tbz2)      tar xjf "$1"     ;;
-            *.tgz)       tar xzf "$1"     ;;
-            *.zip)       unzip "$1"       ;;
-            *.Z)         uncompress "$1"  ;;
-            *.7z)        7z x "$1"        ;;
-            *)           echo "'$1' cannot be extracted via extract()" ;;
-          esac
-        else
-          echo "'$1' is not a valid file"
-        fi
-      }
+            # Quick directory navigation
+            function qcd() {
+              builtin cd "$(find . -type d | fzf)"
+            }
 
-      # Quick directory navigation
-      function qcd() {
-        builtin cd "$(find . -type d | fzf)"
-      }
+            # Quick grep
+            function qgrep() {
+              grep -r "$1" . | fzf
+            }
 
-      # Quick grep
-      function qgrep() {
-        grep -r "$1" . | fzf
-      }
+            # tail -f through bat; a function because aliases cannot take arguments
+            function tf() {
+              tail -f "$@" | bat --paging=never -l log
+            }
 
-      # tail -f through bat; a function because aliases cannot take arguments
-      function tf() {
-        tail -f "$@" | bat --paging=never -l log
-      }
-
-      eval "$(zoxide init zsh)"
+            eval "$(zoxide init zsh)"
     '';
 
     history = {
