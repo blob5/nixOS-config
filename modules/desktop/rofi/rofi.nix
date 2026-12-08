@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  home.file.".config/rofi/spotlight-dark.rasi".source = ./spotlight-dark.rasi;
+  xdg.configFile."rofi/spotlight-dark.rasi".source = ./spotlight-dark.rasi;
 
   programs.rofi = {
     enable = true;
