@@ -1,70 +1,99 @@
+
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
     uv
     opencode
-    # LSP servers (now at top-level; nodePackages removed)
+    nodejs_22
+
     typescript-language-server
-    vscode-langservers-extracted  # provides HTML, CSS, JSON, ESLint, etc.
+    vscode-langservers-extracted
+    nixd
   ];
 
-  xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
-    "$schema" = "https://opencode.ai/config.json";
+  xdg.configFile."opencode/opencode.json".text =
+    builtins.toJSON {
+      "$schema" = "https://opencode.ai/config.json";
 
-    # V2 nests servers under mcp.servers; names placed directly under mcp
-    # are a deprecated V1 shape.
-    mcp.servers = {
-      nixos = {
-        type = "local";
-        command = [ "uvx" "mcp-nixos" ];
+      mcp.servers = {
+        nixos = {
+          type = "local";
+          command = [ "uvx" "mcp-nixos" ];
+        };
+
+        "you-com" = {
+          type = "remote";
+          url = "https://api.you.com/mcp?profile=free";
+        };
+
+        # Browser automation
+        playwright = {
+          type = "local";
+          command = [
+            "npx"
+            "-y"
+            "@playwright/mcp@latest"
+            "--browser"
+            "chromium"
+            "--caps=testing,storage,devtools"
+          ];
+          codemode = false;
+        };
+
+        # Current library documentation
+        context7 = {
+          type = "remote";
+          url = "https://mcp.context7.com/mcp/oauth";
+        };
       };
-      "you-com" = {
-        type = "remote";
-        url = "https://api.you.com/mcp?profile=free";
+
+      permissions = [
+        {
+          action = "webfetch";
+          resource = "*";
+          effect = "allow";
+        }
+        {
+          action = "websearch";
+          resource = "*";
+          effect = "allow";
+        }
+        {
+          action = "shell";
+          resource = "git push *";
+          effect = "deny";
+        }
+      ];
+
+      lsp = {
+        typescript = {
+          command = [ "typescript-language-server" "--stdio" ];
+          extensions = [ ".ts" ".tsx" ];
+        };
+        javascript = {
+          command = [ "typescript-language-server" "--stdio" ];
+          extensions = [ ".js" ".jsx" ];
+        };
+        html = {
+          command = [ "vscode-html-language-server" "--stdio" ];
+          extensions = [ ".html" ".htm" ];
+        };
+        css = {
+          command = [ "vscode-css-language-server" "--stdio" ];
+          extensions = [ ".css" ];
+        };
+        json = {
+          command = [ "vscode-json-language-server" "--stdio" ];
+          extensions = [ ".json" ".jsonc" ];
+        };
+        nix = {
+          command = [ "nixd" ];
+          extensions = [ ".nix" ];
+        };
+        eslint = {
+          command = [ "vscode-eslint-language-server" "--stdio" ];
+          extensions = [ ".js" ".jsx" ".ts" ".tsx" ];
+        };
       };
     };
-
-    # V2 permission rules; the old `permission = { webfetch = "allow"; }`
-    # map shape is deprecated.
-    permissions = [
-      {
-        action = "webfetch";
-        resource = "*";
-        effect = "allow";
-      }
-      {
-        action = "websearch";
-        resource = "*";
-        effect = "allow";
-      }
-    ];
-
-    # LSP configuration – each server must include 'extensions'
-    lsp = {
-      typescript = {
-        command = [ "typescript-language-server" "--stdio" ];
-        extensions = [ ".ts" ".tsx" ];
-      };
-      javascript = {
-        command = [ "typescript-language-server" "--stdio" ];
-        extensions = [ ".js" ".jsx" ];
-      };
-      html = {
-        command = [ "vscode-html-language-server" "--stdio" ];
-        extensions = [ ".html" ".htm" ];
-      };
-      css = {
-        command = [ "vscode-css-language-server" "--stdio" ];
-        extensions = [ ".css" ];
-      };
-      json = {
-        command = [ "vscode-json-language-server" "--stdio" ];
-        extensions = [ ".json" ".jsonc" ];
-      };
-      nix = {
-        command = [ "nixd" ];
-        extensions = [ ".nix" ];
-      };
-    };
-  };
 }
