@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   imports = [
@@ -11,10 +11,4 @@
     ../../modules/packages/home/development.nix
 
   ];
-
-  home = {
-    packages = with pkgs; [
-      hyperion-ng
-    ];
-  };
 }

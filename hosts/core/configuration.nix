@@ -14,5 +14,4 @@
     ../../modules/drivers/amd-cpu.nix
 
   ];
-  networking.firewall.allowedTCPPorts = [ 19400 ]; # for hyperion
 }
