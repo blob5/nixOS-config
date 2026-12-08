@@ -4,7 +4,7 @@
 
 -- --- Variables ---
 local terminal = "kitty"
-local fileManager = "nautilus"
+local fileManager = "nautilus --new-window"
 local menu = "rofi -show drun -show-icons"
 local calc = "rofi -show calc -modi calc -no-show-match -no-sort -reuse-result -automatic-save-to-history"
 local lock = "noctalia msg session lock"
