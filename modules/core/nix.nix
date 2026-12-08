@@ -20,7 +20,10 @@
       "nix-command"
       "flakes"
     ];
-    trusted-users = [ "root" "@wheel" ];
+    trusted-users = [
+      "root"
+      "@wheel"
+    ];
     download-buffer-size = 52428800; # 50 MiB
     auto-optimise-store = true;
     substituters = [
@@ -58,7 +61,8 @@
   # Garbage collection
   nix.gc = {
     automatic = true;
-    persistent = false;
+    # Missed runs (host asleep/off at the scheduled time) catch up on next boot
+    persistent = true;
     dates = "daily";
     options = "--delete-older-than 7d";
   };
