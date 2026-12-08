@@ -3,7 +3,7 @@
 {
   imports = [
     ./base.nix
-    ../../../modules/programs/editors/vscode.nix
+    ../../../modules/programs/editors/zed.nix
     ../../../modules/programs/terminals/kitty/kitty.nix
     ../../../modules/programs/spicetify/spicetify.nix
     ../../../modules/programs/nixcord.nix

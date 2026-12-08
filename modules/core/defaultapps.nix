@@ -15,17 +15,17 @@
     "image/tiff" = [ "org.kde.gwenview.desktop" ];
 
     # Text and code
-    "text/plain" = [ "code.desktop" ];
-    "text/x-python" = [ "code.desktop" ];
-    "text/x-c" = [ "code.desktop" ];
-    "text/x-c++src" = [ "code.desktop" ];
-    "text/x-java" = [ "code.desktop" ];
-    "text/x-shellscript" = [ "code.desktop" ];
-    "text/x-ini" = [ "code.desktop" ];
-    "text/x-toml" = [ "code.desktop" ];
-    "application/json" = [ "code.desktop" ];
-    "application/x-yaml" = [ "code.desktop" ];
-    "application/xml" = [ "code.desktop" ];
+    "text/plain" = [ "dev.zed.Zed.desktop" ];
+    "text/x-python" = [ "dev.zed.Zed.desktop" ];
+    "text/x-c" = [ "dev.zed.Zed.desktop" ];
+    "text/x-c++src" = [ "dev.zed.Zed.desktop" ];
+    "text/x-java" = [ "dev.zed.Zed.desktop" ];
+    "text/x-shellscript" = [ "dev.zed.Zed.desktop" ];
+    "text/x-ini" = [ "dev.zed.Zed.desktop" ];
+    "text/x-toml" = [ "dev.zed.Zed.desktop" ];
+    "application/json" = [ "dev.zed.Zed.desktop" ];
+    "application/x-yaml" = [ "dev.zed.Zed.desktop" ];
+    "application/xml" = [ "dev.zed.Zed.desktop" ];
 
     # PDF files → Zen Browser
     "application/pdf" = [ "zen-twilight.desktop" ];
