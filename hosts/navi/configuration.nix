@@ -53,7 +53,8 @@ in
     darktable # color grading
     blender
     davinci-resolve
-    # ungoogled-chromium # for wooting
+    ungoogled-chromium # for wooting and playwright
     gale
+    unsloth-desktop
   ];
 }
