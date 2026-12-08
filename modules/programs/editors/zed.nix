@@ -11,11 +11,8 @@
       "nix"
     ];
 
-    # LSP and formatter binaries on Zed's PATH.
-    extraPackages = with pkgs; [
-      nixd
-      nixfmt
-    ];
+    # nixd + nixfmt live in modules/packages/home/development.nix; Zed finds
+    # them on the user PATH.
 
     userSettings = {
       base_keymap = "VSCode";

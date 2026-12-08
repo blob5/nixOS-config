@@ -6,10 +6,13 @@
 
       # Development
       git
-      nixfmt # nix formatter
+
+      # Canonical Nix LSP + formatter: Zed, ttt, and opencode all find these
+      # on PATH from here.
       nixd
-      
-      python312
+      nixfmt
+
+      python3
     ];
   };
 
