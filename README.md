@@ -15,7 +15,8 @@ This setup is modular but still tailored to my personal environment. While I don
 - **Terminal Emulators**:
   - [Kitty](https://sw.kovidgoyal.net/kitty/)
 - **Text Editors**:
-  - [VSCode](https://code.visualstudio.com/)
+  - [Zed](https://zed.dev/)
+  - [TTT](https://tttedit.dev/) (terminal IDE)
 - **Shell**: [ZSH](https://ohmyz.sh/)
 - **Application Launcher**: [Rofi](https://github.com/davatorium/rofi)
 - **Status Bar**: [noctalia shell](https://github.com/noctalia-dev/noctalia-shell)
