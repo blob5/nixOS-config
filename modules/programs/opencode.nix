@@ -58,11 +58,6 @@
         resource = "*";
         effect = "allow";
       }
-      {
-        action = "shell";
-        resource = "git push *";
-        effect = "deny";
-      }
     ];
 
     lsp = {
