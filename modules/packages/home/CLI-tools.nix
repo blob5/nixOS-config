@@ -90,6 +90,26 @@
     }
   );
 
+  # ttt keybindings (~/.config/ttt/keybindings.json), merged the same way so
+  # bindings added via ttt's shortcuts editor (Ctrl+K Y) survive activation;
+  # Nix-managed keys always win.
+  home.activation.tttKeybindings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+    lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs;
+      format = "json";
+      empty = "[]";
+      jqOperation = "($static + $dynamic) | group_by(.key) | map(.[0])";
+      path = "${config.xdg.configHome}/ttt/keybindings.json";
+      staticSettings = pkgs.writeText "ttt-keybindings" (builtins.toJSON [
+        # Delete word left (default is alt+backspace)
+        {
+          key = "ctrl+backspace";
+          command = "editor.deleteWordLeft";
+        }
+      ]);
+    }
+  );
+
   programs.lazygit = {
     enable = true;
 
