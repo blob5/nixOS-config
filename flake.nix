@@ -83,6 +83,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pia = {
+      url = "github:mrehanabbasi/pia.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Zsh plugins pinned as non-flake inputs so they are recorded in flake.lock
     # with content hashes instead of being fetched impurely via builtins.fetchGit.
     zsh-colored-man-pages = {

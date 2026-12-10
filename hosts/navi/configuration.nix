@@ -29,6 +29,7 @@ in
     ../../modules/programs/wine.nix
     ../../modules/services/nixos/sunshine.nix
     ../../modules/services/nixos/openrgb.nix
+    ../../modules/services/nixos/pia.nix
     ../../modules/drivers/amd.nix
     ../../modules/desktop/compositors/system.nix
   ];
@@ -46,7 +47,7 @@ in
   # Host-specific system packages
   environment.systemPackages = with pkgs; [
     openrgb-with-all-plugins
-    
+
     # Ametyst mod manager
     inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
 
