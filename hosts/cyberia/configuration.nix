@@ -19,6 +19,9 @@
     ## Drivers
     ../../modules/drivers/amd.nix
 
+    ## Services
+    ../../modules/services/nixos/pia.nix
+
     ../../modules/desktop/compositors/system.nix
 
   ];
