@@ -1,14 +1,10 @@
 { pkgs, ... }:
-let
-  mpv-with-vapoursynth = import ./mpv-with-vapoursynth.nix pkgs;
-in
 {
   home.packages = with pkgs; [
-    mpv-with-vapoursynth
+    # Note: mpv is intentionally not listed here. The navi stack ships
+    # mpv-with-vapoursynth via programs/anime4k (Anime4K + interpolation);
+    # every other host adds a plain mpv in its own home.nix.
     ffmpeg
-    vapoursynth
-    vapoursynth-mvtools
-    vapoursynth-bestsource
     chafa
     ani-skip
     ani-cli

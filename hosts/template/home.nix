@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -11,4 +11,7 @@
     # Compositor configuration (matches `compositor` in settings.nix)
     ../../modules/desktop/compositors/default.nix
   ];
+
+  # Plain mpv; the Anime4K/interpolation stack lives in navi's home.nix.
+  home.packages = [ pkgs.mpv ];
 }
