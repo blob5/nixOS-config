@@ -45,6 +45,7 @@
       hyprpolkitagent # authentication agent
       spotifast
       gthumb # image editor
+      cheese # webcam
     ];
   };
 }
