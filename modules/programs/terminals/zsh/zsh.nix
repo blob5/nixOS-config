@@ -16,7 +16,6 @@
       update = "nix flake update --flake ~/.config/nixos";
       repair = "sudo nix-store --verify --repair";
       clean = "nh clean all --ask";
-      rcp = "rsync -avhP"; # rsync -avh --progress /path/to/source/ user@server:/path/to/destination/
 
       # nix search aliases
       ns = "nh search --limit 5";
@@ -33,6 +32,9 @@
       lg = "lazygit";
       ld = "lazydocker";
       ff = "fastfetch";
+
+      # rsync -avh --progress /path/to/source/ user@server:/path/to/destination/
+      rcp = "rsync -avhP";
 
       # Replace common commands with better alternatives
       cd = "z"; # zoxide for smarter directory navigation
