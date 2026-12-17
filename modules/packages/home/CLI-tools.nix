@@ -43,8 +43,13 @@
       yt-dlp # youtube downloader
       dig # domain name server
       openssl # Cryptographic library
+      proton-pass-cli # proton secrets management in CLI
     ];
   };
+
+  # pass-cli defaults to the kernel keyring; no session keyring exists on stock
+  home.sessionVariables.PROTON_PASS_LINUX_KEYRING = "dbus";
+
   # Nix search for CLI
   programs.nh = {
     enable = true;
@@ -100,13 +105,15 @@
       empty = "[]";
       jqOperation = "($static + $dynamic) | group_by(.key) | map(.[0])";
       path = "${config.xdg.configHome}/ttt/keybindings.json";
-      staticSettings = pkgs.writeText "ttt-keybindings" (builtins.toJSON [
-        # Delete word left (default is alt+backspace)
-        {
-          key = "ctrl+backspace";
-          command = "editor.deleteWordLeft";
-        }
-      ]);
+      staticSettings = pkgs.writeText "ttt-keybindings" (
+        builtins.toJSON [
+          # Delete word left (default is alt+backspace)
+          {
+            key = "ctrl+backspace";
+            command = "editor.deleteWordLeft";
+          }
+        ]
+      );
     }
   );
 
