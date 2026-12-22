@@ -1,5 +1,6 @@
 {
   config,
+  hostSettings,
   inputs,
   lib,
   pkgs,
@@ -43,12 +44,16 @@
       yt-dlp # youtube downloader
       dig # domain name server
       openssl # Cryptographic library
-      proton-pass-cli # proton secrets management in CLI
     ];
   };
 
-  # pass-cli defaults to the kernel keyring; no session keyring exists on stock
-  home.sessionVariables.PROTON_PASS_LINUX_KEYRING = "dbus";
+  # Headless servers have no graphical editor (desktops use Zed), so tools
+  # like `sops edit` would fall back to nano. Use ttt instead; --new-window
+  # keeps the editor blocking even though ttt reuses running windows.
+  home.sessionVariables = lib.optionalAttrs (hostSettings.role == "server") {
+    EDITOR = "ttt --new-window";
+    VISUAL = "ttt --new-window";
+  };
 
   # Nix search for CLI
   programs.nh = {
