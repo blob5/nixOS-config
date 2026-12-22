@@ -24,7 +24,6 @@
       enable = true;
       platform = "qtct";
     };
-    vesktop.enable = true;
   };
 
   # Fix for theming in some KDE apps.

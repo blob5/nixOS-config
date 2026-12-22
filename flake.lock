@@ -372,13 +372,13 @@
       "locked": {
         "lastModified": 1797920637,
         "narHash": "sha256-4kri65ZgsX8Wp5iRnjYHznVjTUBKVBF+gogCP73jnDs=",
-        "owner": "kaylorben",
+        "owner": "4evy",
         "repo": "nixcord",
         "rev": "f2e8f17b944720b4637243f47aa2aaf46a2041c8",
         "type": "github"
       },
       "original": {
-        "owner": "kaylorben",
+        "owner": "4evy",
         "repo": "nixcord",
         "type": "github"
       }

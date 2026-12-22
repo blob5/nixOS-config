@@ -84,12 +84,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="vesktop"
-    block-out-from "screencast"
-}
-
-window-rule {
-    match app-id="discord"
+    match app-id="com.discord.libdiscord"
     block-out-from "screencast"
 }
 
@@ -131,7 +126,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="vesktop"
+    match app-id="com.discord.libdiscord"
     open-maximized true
 }
 

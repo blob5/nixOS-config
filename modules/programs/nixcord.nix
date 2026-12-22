@@ -3,56 +3,30 @@
 {
   programs.nixcord = {
     enable = true;
-    discord = {
-      enable = false;
-      equicord.enable = false;
-      openASAR.enable = true;
-      vencord.enable = true;
-    };
 
-    vesktop = {
+    discord.phoenix = {
       enable = true;
+      clientMod = "sunbird";
     };
 
-    config.plugins = {
-      callTimer.enable = true;
-      betterGifPicker.enable = false;
-      fakeNitro.enable = true;
-      fixSpotifyEmbeds.enable = true;
-      forceOwnerCrown.enable = true;
-      imageZoom = {
+    config.plugins.sunbird = {
+      call-timer.enable = true;
+      fakenitro.enable = true;
+      member-count.enable = true;
+      message-logger = {
         enable = true;
-        size = 500.0;
-      };
-      memberCount.enable = true;
-      loadingQuotes = {
-        enable = true;
-        replaceEvents = false;
-      };
-      messageLogger = {
-        enable = true;
-        collapseDeleted = true;
         ignoreSelf = true;
       };
-      newGuildSettings.enable = true;
-      openInApp.enable = true;
-      silentMessageToggle.enable = true;
-      spotifyCrack = {
+      new-guild-settings.enable = true;
+      silent-message-toggle.enable = true;
+      no-telemetry.enable = true;
+      spotify-tweaks = {
         enable = true;
-        noSpotifyAutoPause = true;
+        freeListenAlong = false;
+        keepActivityWhenIdle = false;
+        keepPlayingInVoice = true;
       };
-      volumeBooster = {
-        enable = true;
-        multiplier = 5.0;
-      };
-      webScreenShareFixes.enable = true;
-      webKeybinds.enable = true;
-      startupTimings.enable = true;
-      relationshipNotifier = {
-        enable = true;
-        notices = true;
-      };
-      betterSettings.enable = true;
+      relationship-notifier.enable = true;
     };
   };
 }
