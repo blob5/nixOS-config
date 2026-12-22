@@ -45,6 +45,17 @@
         type = "remote";
         url = "https://mcp.context7.com/mcp/oauth";
       };
+
+      # Cisco Packet Tracer live interaction
+      "packet-tracer" = {
+        type = "local";
+        command = [
+          "uvx"
+          "packet-tracer-mcp"
+          "--stdio"
+        ];
+        enabled = true;
+      };
     };
 
     permissions = [
