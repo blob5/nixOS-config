@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -15,6 +15,10 @@
 
     # Anime4K + MVUtensils interpolation stack (dedicated-GPU host only)
     ../../modules/programs/anime4k/anime4k.nix
+  ];
+
+  home.packages = [
+    inputs.pengvin.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   my.hyprland.extraConfig = ''

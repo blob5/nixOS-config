@@ -83,6 +83,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pengvin = {
+      url = "git+https://oak.radicle.garden/z2K8fticzSEZb5PF9YDFk2GHY3V3b";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pia = {
       url = "github:mrehanabbasi/pia.nix";
       inputs.nixpkgs.follows = "nixpkgs";
