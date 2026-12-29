@@ -11,7 +11,8 @@
     ../../modules/virtualization/libvirtd.nix
 
     ## Drivers
-    ../../modules/drivers/amd-cpu.nix
+    # Since this machine has integrated graphics
+    ../../modules/drivers/amd.nix
 
   ];
 }
