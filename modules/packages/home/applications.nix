@@ -46,6 +46,7 @@
       spotifast
       gthumb # image editor
       cheese # webcam
+      rusty-teams # teams client in rust
     ];
   };
 }
