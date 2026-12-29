@@ -9,6 +9,7 @@
     ./nix.nix
     ./users.nix
     ./services.nix
+    ./secrets.nix
   ];
 
   # NixOS compatibility defaults; only bump when deliberately migrating
