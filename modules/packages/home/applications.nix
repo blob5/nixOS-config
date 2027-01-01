@@ -11,9 +11,6 @@
       # Quickshell Noctalia configuration
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-      # skwd-wall wallpaper application
-      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
-
       # Fluxer chat app
       inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.default
 
