@@ -49,7 +49,8 @@ in
     openrgb-with-all-plugins
 
     # Ametyst mod manager
-    inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # disabled for now: pulls in pyside6 -> qtwebengine (huge source build)
+    # inputs.amethyst-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     darktable # color grading
     blender
