@@ -18,11 +18,7 @@
   ];
 
   home.packages = [
-    # nixpkgs' cargo setup hook now forces Cargo builds to link against the
-    # system AWS-LC, but pengvin's package doesn't list it as a build input.
-    (inputs.pengvin.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.aws-lc ];
-    }))
+    inputs.pengvin.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   my.hyprland.extraConfig = ''
