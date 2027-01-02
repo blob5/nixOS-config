@@ -7,10 +7,12 @@
       # Development
       git
 
-      # Canonical Nix LSP + formatter: Zed, ttt, and opencode all find these
+      # Canonical LSPs + formatters: Zed, ttt, and opencode all find these
       # on PATH from here.
       nixd
       nixfmt
+      yaml-language-server
+      prettier
 
       python3
     ];
